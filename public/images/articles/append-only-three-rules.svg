@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title description">
+  <title id="title">Three correction rules decide what a default read returns</title>
+  <desc id="description">Five rows describe Tuesday's rain at one cell. Rule one, a finished rerun hides the run it replaces, removes the first satellite run's 9 mm. Rule two, the newest known value per producer wins, removes the rerun's earlier 10 mm in favour of its restated 10.4 mm. Rule three, measured hides derived and derived hides simulated, removes the 12 mm forecast and the 10.4 mm estimate. The read returns the gauge's 11 mm. A raw read returns all five rows.</desc>
+  <rect width="760" height="440" rx="8" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#172033">
+    <text x="28" y="34" font-size="18" font-weight="650">Three rules, applied at read time</text>
+    <text x="28" y="56" font-size="13" fill="#475569">Five rows about the same place, variable and valid time. All five stay stored; the rules only choose.</text>
+    <g font-size="12" font-weight="600" fill="#475569">
+      <text x="28" y="92">Stored rows</text>
+      <text x="300" y="92">1. Finished rerun</text>
+      <text x="300" y="107" font-weight="400">hides the run it replaces</text>
+      <text x="460" y="92">2. Newest known</text>
+      <text x="460" y="107" font-weight="400">wins per producer</text>
+      <text x="610" y="92">3. Best origin</text>
+      <text x="610" y="107" font-weight="400">measured, then derived</text>
+    </g>
+    <g stroke="#cbd5e1" stroke-width="1"><path d="M288 80V360M448 80V360M598 80V360"/></g>
+    <g font-size="12">
+      <rect x="28" y="124" width="250" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="40" y="146">forecast · simulated · 12 mm</text>
+      <rect x="28" y="170" width="250" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="40" y="192">satellite run A · derived · 9 mm</text>
+      <rect x="28" y="216" width="250" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="40" y="238">rerun B of A · derived · 10 mm</text>
+      <rect x="28" y="262" width="250" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="40" y="284">rerun B, restated later · 10.4 mm</text>
+      <rect x="28" y="308" width="250" height="34" rx="5" fill="#0f172a"/>
+      <text x="40" y="330" fill="#f8fafc">rain gauge · measured · 11 mm</text>
+    </g>
+    <g stroke="#94a3b8" stroke-width="2" fill="none">
+      <path d="M278 141H610"/>
+      <path d="M278 187H330"/>
+      <path d="M278 233H480"/>
+      <path d="M278 279H630"/>
+      <path d="M278 325H700"/>
+    </g>
+    <g stroke="#dc2626" stroke-width="2.5">
+      <path d="M326 181l10 12M336 181l-10 12"/>
+      <path d="M476 227l10 12M486 227l-10 12"/>
+      <path d="M606 135l10 12M616 135l-10 12"/>
+      <path d="M626 273l10 12M636 273l-10 12"/>
+    </g>
+    <circle cx="704" cy="325" r="7" fill="#0f172a"/>
+    <text x="712" y="352" font-size="12" font-weight="600" text-anchor="end">11 mm</text>
+    <rect x="28" y="378" width="704" height="40" rx="6" fill="#e2e8f0"/>
+    <text x="44" y="403" font-size="13">A raw read lifts the rules and returns all five rows. A read "as of" Monday evening returns the 12 mm forecast.</text>
+  </g>
+</svg>
