@@ -5,9 +5,7 @@ summary: "L = λW fits on one line and sizes almost everything in a job system: 
 tags: "distributed systems, queues, queueing theory, performance, workers, tesar"
 ---
 
-I posted a short note on X about Little's law and got more questions than on anything I have written this year. How do I measure W? Does it hold for my retry queue? Why group queues by SLA and not by service? This is the long answer.
-
-The short one: the best tool I know for sizing workers and queues is a result from 1961 that fits on one line.
+Most capacity questions about a job system come down to three. How many workers do we need? Why did the queue back up when nothing was broken? Should this new kind of work get its own queue? I answer all three with the same tool, a result from 1961 that fits on one line.
 
 ```text
 L = λ × W
