@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title description">
+  <title id="title">One cell, four days, four answers</title>
+  <desc id="description">Four rows are appended about Tuesday's rain at one cell. A forecast of 12 mm on Monday evening, a satellite estimate of 9 mm on Tuesday night, the same provider restating it as 10 mm on Wednesday morning, and a rain gauge measuring 11 mm on Thursday morning. A default read returns 12, then 9, then 10, then 11, depending on when it is asked. No row is changed.</desc>
+  <rect width="760" height="420" rx="8" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#172033">
+    <text x="28" y="34" font-size="18" font-weight="650">One cell, four days, four answers</text>
+    <text x="28" y="56" font-size="13" fill="#475569">Rain on Tuesday at one cell. Each dot is a row appended when it became known. Nothing is updated.</text>
+    <g font-size="13" fill="#475569" text-anchor="end">
+      <text x="136" y="124">simulated</text>
+      <text x="136" y="184">derived</text>
+      <text x="136" y="244">measured</text>
+    </g>
+    <g stroke="#e2e8f0" stroke-width="1">
+      <path d="M150 120H720M150 180H720M150 240H720"/>
+      <path d="M150 96V262M292 96V262M435 96V262M577 96V262M720 96V262" stroke-dasharray="3 4"/>
+    </g>
+    <circle cx="257" cy="120" r="7" fill="#94a3b8"/>
+    <text x="268" y="111" font-size="12" fill="#334155">forecast 12 mm</text>
+    <circle cx="429" cy="180" r="7" fill="#3b82f6"/>
+    <text x="360" y="171" font-size="12" fill="#334155">satellite 9 mm</text>
+    <circle cx="483" cy="180" r="7" fill="#3b82f6"/>
+    <text x="494" y="171" font-size="12" fill="#334155">restated 10 mm</text>
+    <circle cx="619" cy="240" r="7" fill="#0f172a"/>
+    <text x="630" y="231" font-size="12" fill="#334155">gauge 11 mm</text>
+    <text x="150" y="292" font-size="13" font-weight="600">What a default read returns, if asked at that moment</text>
+    <rect x="257" y="302" width="172" height="30" fill="#e2e8f0"/>
+    <rect x="429" y="302" width="54" height="30" fill="#bfdbfe"/>
+    <rect x="483" y="302" width="136" height="30" fill="#93c5fd"/>
+    <rect x="619" y="302" width="101" height="30" fill="#0f172a"/>
+    <g font-size="12" text-anchor="middle">
+      <text x="343" y="322" fill="#334155">12 mm, forecast</text>
+      <text x="456" y="322" fill="#1e3a8a">9 mm</text>
+      <text x="551" y="322" fill="#1e3a8a">10 mm, satellite</text>
+      <text x="669" y="322" fill="#f8fafc">11 mm</text>
+    </g>
+    <g font-size="12" fill="#475569" text-anchor="middle">
+      <text x="150" y="356">Mon</text><text x="292" y="356">Tue</text><text x="435" y="356">Wed</text>
+      <text x="577" y="356">Thu</text><text x="720" y="356">Fri</text>
+    </g>
+    <text x="435" y="376" font-size="12" fill="#475569" text-anchor="middle">known time: when the twin learned it</text>
+    <text x="28" y="404" font-size="12" fill="#64748b">Illustrative values. Every answer stays reproducible later by reading "as of" that moment.</text>
+  </g>
+</svg>
