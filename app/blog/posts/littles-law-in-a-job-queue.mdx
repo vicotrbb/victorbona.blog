@@ -1,0 +1,149 @@
+---
+title: "Little's Law in a Job Queue: Slots, Workers and a Cap That Stopped a Source"
+publishedAt: "2026-11-30"
+summary: "A digital twin now ingests with nobody at the keyboard: an outbox, a NATS work queue and workers that pull into slots. Little's law explained the throughput curve, which lever to pull past it, and the worst defect the proof found: a 1,000-message cap that a 14.5 hour wait would fill. Measured with failures injected on purpose."
+tags: "digital twin,distributed systems,queues,nats,postgresql,benchmarks"
+---
+
+One setting in the consumer read `max_ack_pending: 1000`. It looked generous. At about 1,650 assets it would have stopped every ingestion Job of a source, including the ones whose data was already there.
+
+No test caught it. Every Job ran correctly. The number was wrong only once it met how long a real provider takes to publish, and the formula that shows it is sixty years old.
+
+The system is the digital twin I have been building on plain Postgres. Until this phase, data arrived because someone ran a command. Now an asset created over HTTP writes its own ingestion Jobs, a relay carries them to a NATS work queue, and workers that are always running pull them, write the values and report how each one ended. A daily tick adds one more day. This post is how that is built, what it measured, and where Little's law earned its place.
+
+## Short answer
+
+Every message leaves through an outbox committed with the change it announces, so an asset and its 18 backfill Jobs are one transaction. A relay drains it with `for update skip locked` and publishes with the row id as `Nats-Msg-Id`. Workers pull only into a free slot. With a provider that takes 0.1 s per file, the time a Job spends in the system held at **3.2 to 3.5 s from 2 to 32 slots**, so throughput grew in step, from **37 to 548 Jobs a minute**. With a provider that answers at once, one worker stopped gaining at 8 slots while that time doubled, and a second worker added **48%**. With NATS stopped for ten minutes during ingest, the outboxes held **60,092 rows and 360 Jobs** and drained in **2.2 s**, with every row stored once. Two defects in the queue settings came from the same arithmetic, and both are fixed.
+
+## Key takeaways
+
+- A message published by the code that changes the data is a dual write. Commit it with the change and let a relay move it.
+- In a worker that pulls into slots, the slots are L. Measure W, and throughput is `slots / W`.
+- A flat W means the slots are waiting on something outside. A W that grows with slots means the worker itself is the server.
+- Any cap on messages in flight has to hold `λ × W` for the slowest honest W, not the typical one.
+- Retry windows and alerts are W as well. Size them to when the data can exist, not to a round number.
+
+## A Job is born with the change that owes it
+
+Creating an asset owes it 18 months of history, one Job per month and source, newest first. If the service committed the asset and then published the Jobs, a crash between the two would leave an asset that never fills. If it published first, a rollback would leave Jobs for an asset that does not exist.
+
+So nothing in the service publishes. The Jobs are rows in an outbox table, written in the same transaction as the asset. A relay runs in every copy of the service:
+
+```sql
+-- A sketch of one pass, not the full code.
+begin;
+select id, subject, payload from outbox
+order by id limit 100
+for update skip locked;
+-- publish each row with Nats-Msg-Id = its id, wait for every ack
+delete from outbox where id = any($1);
+commit;
+```
+
+`skip locked` lets every copy drain the same table, each row taken by one of them. The message id covers the crash after publishing and before the delete: the next pass sends the same id, and JetStream drops the copy inside its duplicate window.
+
+Everything downstream is built to receive a message twice. A Job carries a run key, a UUID v5 of the source, the place and the span (and the cell size, for sources written at the asset's cells), so a repeat lands in the same run and the store skips what it already holds. The engine keeps one outcome per run key through a partial unique index. Two copies reaching midnight together still make one tick, because only one can insert today's row.
+
+## Workers pull into slots
+
+A worker holds a fixed number of slots and asks NATS for a Job only when one is free. It tells NATS the Job is still in progress every third of the ack wait, appends in batches of up to 10,000 rows, finishes the run, publishes `JobDone`, and acks last. A worker killed anywhere before that ack gets its Job back, in the same run, and writes nothing twice.
+
+When the provider has no file yet, the Job goes back with a wait that doubles from one second up to an hour. A message that keeps failing is parked, and the Jobs behind it keep running.
+
+## Little's law on the measured numbers
+
+For any stable system, the average number of items inside it equals the rate they arrive times the average time each one stays:
+
+```text
+L = λ × W
+```
+
+No assumption about arrivals or service times. With work waiting in the queue, every slot of a worker is busy, so L is the slot count, and the law gives throughput directly: `λ = slots / W`.
+
+The proof ran 1,800 Jobs from 100 assets against a recorded provider that takes 0.1 s per file:
+
+![Jobs a minute against slots with a 0.1 s provider. W stays near 3.3 s from 2 to 32 slots, so throughput grows in step with slots.](/images/articles/littles-law-job-queue/en-01-slots-littles-law.gif)
+
+| Slots (L) | Jobs a minute (λ) | W = L / λ |
+| --- | --- | --- |
+| 2 | 37 | 3.24 s |
+| 8 | 145 | 3.31 s |
+| 16 | 280 | 3.43 s |
+| 32 | 548 | 3.50 s |
+
+W moved 8% across a sixteenfold change in slots. Each Job spends its 3.3 s on the provider, and the worker is idle for almost all of it. A slot costs about 0.3 MiB beside a worker's 55 MiB, and two workers of 16 slots did 543 Jobs a minute, the same as one worker of 32. Against a slow provider, slots are the lever, and they are nearly free.
+
+The same 1,800 Jobs against a provider that answers at once:
+
+![With an instant provider one worker stops gaining past 8 slots while W doubles. A second worker on the same queue adds about half again.](/images/articles/littles-law-job-queue/en-02-worker-saturation.gif)
+
+| Workers × slots | Jobs a minute | W = L / λ |
+| --- | --- | --- |
+| 1 × 1 | 4,608 | 13 ms |
+| 1 × 4 | 7,185 | 33 ms |
+| 1 × 8 | 7,689 | 62 ms |
+| 1 × 16 | 7,614 | 126 ms |
+| 2 × 8 | 11,384 | 84 ms |
+
+From 8 to 16 slots λ is flat and W doubles. The extra Jobs are not being served, they are queued inside the process. At that point the worker is the server, and the lever is another worker on the same queue, which took 7,689 to 11,384.
+
+Real providers answer in tenths of a second or slower, so production sits near the first table, not the second. The worker's slot count is one setting, and the autoscaler reads the queue depth.
+
+## The cap that would have stopped a source
+
+`max_ack_pending` is how many messages a consumer may have delivered and not yet acked. A Job waiting for its file has been delivered and not acked, for as long as it waits.
+
+Rain comes from NASA's IMERG, which publishes a day at about 14:30 UTC the next day. The tick asks for yesterday shortly after midnight, so each daily Job is in flight about 14.5 hours. One Job per asset per day, waiting 14.5 h:
+
+```text
+L = assets × 14.5 / 24
+```
+
+![Jobs waiting for yesterday's file against the number of assets. The line crosses the 1,000 cap at about 1,650 assets.](/images/articles/littles-law-job-queue/en-04-ack-pending-littles-law.png)
+
+At about 1,650 assets L reaches 1,000. From there every place the consumer allows is held by a Job that is only waiting, and no other Job of that source is delivered, including the months of backfill whose files have existed for a year. The cap is now unlimited, and parked messages get their own alert.
+
+The retry window was the same mistake in another setting. Waits doubling to an hour with `max_deliver` at 16 parked a Job after about four hours. Every daily Job for yesterday parked before its file existed, and a backfill made before about 10:00 UTC lost most of its newest month for good. `max_deliver` is now 36, about 24 hours of waits.
+
+The alert followed. "A Job with no outcome after 2 hours" would have fired every day on correct data. It is now 24 hours, or a limit each source declares for itself.
+
+## Ten minutes without NATS
+
+The proof stopped NATS during a heavy ingest: two service copies, a worker on the backfill of 50 assets, and four writers at 100 appends a second.
+
+![During ten minutes without NATS the store outbox held 60,092 rows and drained in 2.2 s once NATS returned.](/images/articles/littles-law-job-queue/en-03-nats-outage.gif)
+
+Nothing failed. The outbox is a table and Postgres was up, so the store's outbox reached 60,092 rows and the engine's held 360 Jobs. Both drained 2.2 s after NATS came back. Afterwards there were 806,000 rows, each stored once, and 70,580 events: exactly the 69,680 writer appends plus 900 Jobs. There were 900 outcomes, one per key. Fourteen Jobs ran a second time and wrote nothing.
+
+The proof injected five more failures, each expected to end with nothing lost and nothing written twice: the service killed during a write, a worker killed between its write and `JobDone`, a worker told to stop with every slot full, one of two service copies stopped while both served, and a message that fails every time. All six now run as tests.
+
+## The numbers
+
+Measured on an Apple M5 Pro with 15 cores and 24 GB. The stack runs in a VM with 4 CPUs and 6 GiB, with release builds, and the load generator on the same machine.
+
+| Test | Result |
+| --- | --- |
+| Appends through the outbox, 16 writers, 1 or 2 copies | 1,890 to 3,228 a second |
+| Outbox depth under that load | at most 256 rows, lag p95 0.09 to 0.11 s |
+| 500 assets from 8 callers, 9,000 Jobs | all on NATS 0.35 s after the last commit |
+| Creating an asset with its Jobs | p50 43 ms, p99 81 to 146 ms |
+| NATS stopped 10 minutes | 60,092 rows and 360 Jobs held, drained in 2.2 s |
+| One worker, instant provider | 4,608 Jobs a minute on 1 slot, 7,689 on 8 |
+| Two workers, instant provider | 11,384 Jobs a minute at 8 slots each |
+| 0.1 s provider | 37 Jobs a minute on 2 slots, 548 on 32 |
+| Memory | about 55 MiB a worker, 0.3 MiB a slot |
+
+## What this does not show
+
+- **The provider was recorded.** Real IMERG ran once by hand: 17 months in 6.5 minutes on 4 slots. The tables above isolate the worker and the database.
+- **The ack-pending chart is arithmetic.** It is the law applied to one Job per asset per day. No run reached 1,650 assets.
+- **The outage curve is two points.** The depth at the end and the drain time were measured. The writers ran at a constant rate, so the line between them is drawn straight.
+- **The autoscaler did not run.** Scaling on queue depth is first seen in the cluster, not on this machine.
+- **The full backfill is still ahead.** Every source over 18 months, under its 24-hour bound, waits until every source exists.
+- **One append missed its deadline once.** In one of four outbox runs a single append passed 60 s, and Postgres showed no wait above 3 s. It did not return in a rerun. I suspect the load script, and it is on the list for the next proof.
+
+## The rule I keep coming back to
+
+> A queue setting is a guess about W. Write down which W.
+
+The throughput curve, the saturation point, the cap and the retry window were all the same question asked of different numbers. Every Job ran correctly in every test that found them. They showed up only when the arithmetic met how long the real provider takes.
