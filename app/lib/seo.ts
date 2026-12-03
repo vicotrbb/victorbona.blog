@@ -9,6 +9,7 @@ export const defaultOpenGraphImage = {
   url: `${baseUrl}/og?${new URLSearchParams({
     title: profile.name,
     kicker: "P100 Home",
+    art: "site",
     summary: "Papers, systems and writing on distributed systems, observability and financial infrastructure.",
   })}`,
   width: 1200,
@@ -17,15 +18,17 @@ export const defaultOpenGraphImage = {
 };
 
 // Per-page card rendered by app/og/route.tsx; kicker is the page address, e.g. "P300 Paper".
-export function ogImage(title: string, kicker: string) {
-  const query = new URLSearchParams({ title, kicker }).toString();
+// art names the glyph scene drawn into the card; seed (a slug) makes it that page's own.
+export function ogImage(title: string, kicker: string, art?: string, seed?: string) {
+  const query = new URLSearchParams({ title, kicker, ...(art && { art }), ...(seed && { seed }) }).toString();
   return { url: `${baseUrl}/og?${query}`, width: 1200, height: 630, alt: title };
 }
 
 // Shared by the post's og:image and its BlogPosting JSON-LD so both point at the same card.
 export function blogPostImageUrl(
   metadata: { title: string; publishedAt: string; summary: string; image?: string },
-  readingTime: number
+  readingTime: number,
+  slug?: string
 ) {
   if (metadata.image) return absoluteUrl(metadata.image);
   const query = new URLSearchParams({
@@ -34,6 +37,8 @@ export function blogPostImageUrl(
     readingTime: readingTime.toString(),
     summary: metadata.summary,
     kicker: "P500 Writing",
+    art: "contour",
+    ...(slug && { seed: slug }),
   }).toString();
   return `${baseUrl}/og?${query}`;
 }
@@ -187,7 +192,7 @@ export function getBlogPostingJsonLd({
     datePublished: post.metadata.publishedAt,
     dateModified: post.metadata.updatedAt || post.metadata.publishedAt,
     description: post.metadata.summary,
-    image: blogPostImageUrl(post.metadata, readingTime),
+    image: blogPostImageUrl(post.metadata, readingTime, slug),
     url,
     inLanguage: "en-US",
     author: { "@id": seoIds.person },

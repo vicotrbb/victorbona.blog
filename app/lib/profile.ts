@@ -2,7 +2,7 @@
 export type TimelineEntry = { org: string; role: string; start: string; end: string | null; summary: string };
 export type Talk = { title: string; venue: string; date: string; url?: string };
 export type ScaleFact = { label: string; value: string };
-export type Venture = { org: string; role: string; what: string; url: string };
+export type Venture = { org: string; role: string; what: string; url: string; scene: "tesar" | "daedalus" };
 
 type Profile = {
   name: "Victor Bona";
@@ -30,8 +30,8 @@ export const profile: Profile = {
   headline: "CTO at Tesar. Founder of Daedalus.",
   intro: "Distributed systems engineer. Physical AI for critical infrastructure, and a research lab that ships its own software.",
   ventures: [
-    { org: "Tesar", role: "CTO & Co-founder", what: "Physical AI for critical infrastructure", url: "https://tesar.ai" },
-    { org: "Daedalus", role: "CEO & Founder", what: "Research & Labs and Software", url: "https://daedalusorg.com" },
+    { org: "Tesar", role: "CTO & Co-founder", what: "Physical AI for critical infrastructure", url: "https://tesar.ai", scene: "tesar" },
+    { org: "Daedalus", role: "CEO & Founder", what: "Research & Labs and Software", url: "https://www.daedalusorg.com", scene: "daedalus" },
   ],
   email: "victor.bona@hotmail.com",
   links: {
@@ -92,7 +92,7 @@ export function personJsonLd(p: Profile, baseUrl: string) {
       "developer tools",
       "observability",
     ],
-    worksFor: p.ventures.map((v) => ({ "@type": "Organization", name: v.org, url: v.url, description: v.what })),
+    worksFor: [...p.ventures.map((v) => ({ "@type": "Organization", name: v.org, url: v.url, description: v.what })), { "@type": "Organization", name: p.worksFor }],
     alumniOf: { "@type": "CollegeOrUniversity", name: p.alumniOf },
     homeLocation: { "@type": "Place", name: p.location },
     knowsLanguage: p.languages,

@@ -12,7 +12,7 @@ import {
 } from "app/lib/seo";
 import { ContactCommand } from "app/components/ContactCommand";
 import { articles } from "app/articles/articles";
-import { Ventures } from "app/components/Ventures";
+import { VentureScenes } from "app/components/Ventures";
 import { GlyphPlate } from "app/components/Glyph";
 
 const description = `${profile.name}: ${profile.oneLiner}.`;
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     description,
     url: `${baseUrl}/about`,
     type: "profile",
-    images: [ogImage("Profile", "P200 Profile")],
+    images: [ogImage("Profile", "P200 Profile", "globe")],
   }),
   twitter: withDefaultTwitterImage({
     card: "summary_large_image",
     title: "Profile - Victor Bona",
     description,
-    images: [ogImage("Profile", "P200 Profile")],
+    images: [ogImage("Profile", "P200 Profile", "globe")],
   }),
 };
 
@@ -140,7 +140,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="ventures">
         <SectionCommand id="ventures">get ventures</SectionCommand>
-        <Ventures />
+        <VentureScenes marks={counts.writing} />
       </section>
 
       <section aria-labelledby="scale">

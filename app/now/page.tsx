@@ -57,10 +57,13 @@ export default async function NowPage() {
       </header>
 
       <Section id="now-role" cmd="whoami --role">
-        <p className="text-lg text-[var(--text)]">
-          {role.role} <span className="text-[var(--dim)]">@ {role.org}</span>
-        </p>
-        <p className="mt-1 font-mono text-xs tabular-nums text-[var(--dim)] sm:text-sm">since {role.start} · {profile.location}</p>
+        {/* The companies lead; the current employment follows. */}
+        {[...profile.ventures, role].map((r) => (
+          <p key={r.org} className="text-lg text-[var(--text)]">
+            {r.role} <span className="text-[var(--dim)]">@ {r.org}</span>
+          </p>
+        ))}
+        <p className="mt-1 font-mono text-xs tabular-nums text-[var(--dim)] sm:text-sm">{role.org} since {role.start} · {profile.location}</p>
         {now.notes.length > 0 && (
           <ul className="mt-6 max-w-[68ch] space-y-2 text-[var(--text)]">
             {now.notes.map((n) => (

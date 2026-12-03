@@ -46,9 +46,9 @@ export default async function Page() {
 
   return (
     <div className="space-y-24">
-      <section className="grid items-center gap-12 md:grid-cols-2 md:gap-10">
+      <section className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-10">
         <div>
-          <h1 className="text-[clamp(1.9rem,3.9vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--text)]">
+          <h1 className="text-[clamp(1.9rem,3.5vw,3rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--text)]">
             {profile.headline.split(/(?<=\.) /).map((line) => (
               <span key={line} className="block whitespace-nowrap">{line}</span>
             ))}
@@ -73,7 +73,8 @@ export default async function Page() {
         <div className="min-w-0">
           <GlyphTwin
             tracks={tracks}
-            initial={{ wide: renderScene({ ...TWIN, marks: counts.writing }), small: renderScene({ ...TWIN, ...TWIN_SMALL, marks: counts.writing }) }}
+            posts={posts.map((p) => ({ title: p.metadata.title, href: `/blog/${p.slug}` }))}
+            initial={{ wide: renderScene({ ...TWIN, marks: posts.length }), small: renderScene({ ...TWIN, ...TWIN_SMALL, marks: posts.length }) }}
           />
         </div>
       </section>

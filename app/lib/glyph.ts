@@ -19,6 +19,8 @@ export type Scene = {
   oy?: number; // vertical centre, as a fraction of rows
   focus?: Layer | null; // every other layer falls back to the dark ground tones
   marks?: number; // field marks drawn for the writing layer
+  // Filled with what each cell shows: 0 nothing, 1 ground, 2 built assets, 3 the pass, 4 + k field mark k.
+  pick?: Int16Array;
 };
 
 const RAMP = ".,:;-=+*#%@";
@@ -39,7 +41,9 @@ export function seedOf(s: string): number {
 const frac = (n: number) => n - Math.floor(n);
 const noise = (a: number, b: number) => frac(Math.sin(a * 127.1 + b * 311.7) * 43758.5453);
 
-export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, oy = 0.5, focus = null, marks = 0 }: Scene): Run[][] {
+export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, oy = 0.5, focus = null, marks = 0, pick }: Scene): Run[][] {
+  let id = 0;
+  pick?.fill(0);
   const n = cols * rows;
   const ch = new Array<string>(n).fill(" ");
   const tone = new Array<Tone>(n).fill("");
@@ -57,7 +61,7 @@ export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, o
   const put = (sx: number, sy: number, d: number, c: string, t: Tone) => {
     if (sx < 0 || sx >= cols || sy < 0 || sy >= rows) return;
     const i = sy * cols + sx;
-    if (d >= zb[i]) { zb[i] = d; ch[i] = c; tone[i] = t; }
+    if (d >= zb[i]) { zb[i] = d; ch[i] = c; tone[i] = t; if (pick) pick[i] = id; }
   };
   const at = (x: number, y: number, z: number) => {
     const zr = x * sa + z * ca;
@@ -71,6 +75,7 @@ export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, o
   // compendium: the ground. Each sample also closes the cells under it, so a slope facing the
   // camera reads as a face instead of a gap, and the block's cut edges show their strata.
   const ground = on("compendium");
+  id = 1;
   const N = Math.min(420, Math.ceil(U * 3.2)); // about 1.6 samples per cell
   for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
     const x = (i / N) * 2 - 1, z = (j / N) * 2 - 1, y = h(x, z);
@@ -92,6 +97,7 @@ export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, o
   }
 
   // systems: the built assets. Flow runs down the pipe; a signal runs along the wires.
+  id = 2;
   const sys: Tone = on("systems") ? "c" : "p", live: Tone = on("systems") ? "e" : "p";
   const step = 0.3 / U;
   for (let u = 0; u <= 1; u += step) {
@@ -108,6 +114,7 @@ export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, o
 
   // writing: field marks on a fixed low-discrepancy walk. Now and then one reports in.
   for (let k = 0; k < marks; k++) {
+    id = 4 + k;
     const x = ((k * 0.618034) % 1) * 1.8 - 0.9, z = ((k * 0.754878) % 1) * 1.8 - 0.9;
     const lit = on("writing") && (k * 7 + Math.floor(time * 1.2)) % 17 === 0;
     plot(x, h(x, z) + 0.02, z, lit ? "*" : "+", !on("writing") ? "p" : lit ? "l" : "t", 0.06);
@@ -118,13 +125,13 @@ export function renderScene({ cols, rows, angle, time = 0, seed = 0, zoom = 1, o
     const pap: Tone = on("papers") ? "v" : "p";
     const sx = Math.floor((time * 5) % (cols + 16)) - 8;
     for (let k = 3; k < 12; k += 2) { const x = sx - k; if (x >= 0 && x < cols && ch[cols + x] === " ") { ch[cols + x] = "."; tone[cols + x] = "d"; } }
-    "<o>".split("").forEach((c, i) => { const x = sx - 1 + i; if (x >= 0 && x < cols) { ch[cols + x] = c; tone[cols + x] = pap; } });
+    "<o>".split("").forEach((c, i) => { const x = sx - 1 + i; if (x >= 0 && x < cols) { ch[cols + x] = c; tone[cols + x] = pap; if (pick) pick[cols + x] = 3; } });
     if (sx >= 0 && sx < cols) {
       let hit = 2;
       while (hit < rows && ch[hit * cols + sx] === " ") hit++;
       // no beam over empty space: it only draws when it lands on the site
       if (hit < rows) {
-        for (let y = 2; y < hit; y++) if ((y + Math.floor(time * 4)) % 3) { ch[y * cols + sx] = ":"; tone[y * cols + sx] = pap; }
+        for (let y = 2; y < hit; y++) if ((y + Math.floor(time * 4)) % 3) { ch[y * cols + sx] = ":"; tone[y * cols + sx] = pap; if (pick) pick[y * cols + sx] = 3; }
         if (on("papers")) for (let k = -1; k <= 1; k++) if (sx + k >= 0 && sx + k < cols && ch[hit * cols + sx + k] !== " ") tone[hit * cols + sx + k] = "l";
       }
     }
@@ -153,16 +160,18 @@ function toRuns(ch: string[], tone: Tone[], cols: number, rows: number): Run[][]
 }
 
 // The inner pages. Each one is a different instrument from the two companies:
+// site:     the whole twin, turning (Tesar)
 // corridor: an inspection pass along a pipeline and a powerline (Tesar, systems)
 // search:   agents search wide, a proof decides which branch survives (Daedalus lab, papers)
 // contour:  a survey sweep over a contour map; the marks are the posts (Tesar, writing)
 // strata:   a core drilled through nine layers, one per annex (Tesar, compendium)
 // globe:    an orbit around the planet (profile)
 // radar:    a sweep that finds nothing (404)
-export type View = "corridor" | "search" | "contour" | "strata" | "globe" | "radar";
+export type View = "site" | "corridor" | "search" | "contour" | "strata" | "globe" | "radar";
 export type Frame = { cols: number; rows: number; time: number; seed?: number; marks?: number };
 
 export function renderView(view: View, { cols, rows, time, seed = 0, marks = 0 }: Frame): Run[][] {
+  if (view === "site") return renderScene({ cols, rows, angle: 0.7 + time * 0.12, time, marks, oy: 0.47 });
   const ch = new Array<string>(cols * rows).fill(" ");
   const tone = new Array<Tone>(cols * rows).fill("");
   const set = (x: number, y: number, c: string, t: Tone) => {
@@ -199,7 +208,7 @@ export function renderView(view: View, { cols, rows, time, seed = 0, marks = 0 }
   }
 
   if (view === "search") {
-    const T = 16, cyc = Math.floor(time / T), p = time - cyc * T;
+    const T = 20, cyc = Math.floor(time / T), p = time - cyc * T; // the last third holds the result
     const win = Math.floor(noise(seed + 1, cyc) * 12), wa = win >> 2, wb = (win >> 1) & 1, wc = win & 1;
     const xs = [2, 14, 27, 40].map((x) => Math.round((x * cols) / 54));
     const edge = (x0: number, y0: number, x1: number, y1: number, start: number, t: Tone, end: string) => {

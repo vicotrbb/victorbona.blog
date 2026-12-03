@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: `${baseUrl}/compendium`,
-    images: [ogImage(title, "P600 Compendium")],
+    images: [ogImage(title, "P600 Compendium", "strata")],
   }),
   twitter: withDefaultTwitterImage({
     card: "summary_large_image",
     title: `${title} - Victor Bona`,
     description,
-    images: [ogImage(title, "P600 Compendium")],
+    images: [ogImage(title, "P600 Compendium", "strata")],
   }),
 };
 

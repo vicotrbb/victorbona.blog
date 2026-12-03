@@ -73,7 +73,8 @@ export function PauseButton({ paused, toggle }: { paused: boolean; toggle: () =>
 }
 
 // A plate on an inner page: one instrument, running.
-export function GlyphBlock({ view, frame, initial, className = "" }: { view: View; frame: Frame; initial: Run[][]; className?: string }) {
+// control={false} drops the pause button where another scene on the page already carries the shared one.
+export function GlyphBlock({ view, frame, initial, control = true, className = "" }: { view: View; frame: Frame; initial: Run[][]; control?: boolean; className?: string }) {
   const [lines, setLines] = useState(initial);
   const time = useRef(frame.time);
   const { ref, paused, canMove, toggle } = useGlyphLoop((advance) => {
@@ -86,7 +87,7 @@ export function GlyphBlock({ view, frame, initial, className = "" }: { view: Vie
       <div className="glyph-fit" style={{ "--cols": frame.cols } as React.CSSProperties}>
         <GlyphLines lines={lines} />
       </div>
-      {canMove && (
+      {canMove && control && (
         <p className="text-right">
           <PauseButton paused={paused} toggle={toggle} />
         </p>

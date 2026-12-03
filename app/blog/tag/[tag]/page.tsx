@@ -30,13 +30,13 @@ export async function generateMetadata(props: { params: Promise<{ tag: string }>
       title: `Posts tagged with "${tag}"`,
       description: `Browse all articles about ${tag}`,
       url: canonical,
-      images: [ogImage(`Writing / ${tag}`, "P500 Writing")],
+      images: [ogImage(`Writing / ${tag}`, "P500 Writing", "contour")],
     }),
     twitter: withDefaultTwitterImage({
       card: "summary_large_image",
       title: `Posts tagged with "${tag}"`,
       description: `Browse all articles about ${tag}`,
-      images: [ogImage(`Writing / ${tag}`, "P500 Writing")],
+      images: [ogImage(`Writing / ${tag}`, "P500 Writing", "contour")],
     }),
     alternates: {
       canonical,

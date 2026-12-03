@@ -1,4 +1,5 @@
 import { profile } from "app/lib/profile";
+import { GlyphPlate } from "./Glyph";
 
 // The two companies, in the same ruled-table grammar as the status table.
 export function Ventures() {
@@ -27,6 +28,26 @@ export function Ventures() {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+// Profile page: each company with its own instrument. Tesar gets the twin, Daedalus the proof search.
+export function VentureScenes({ marks }: { marks: number }) {
+  return (
+    <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
+      {profile.ventures.map((v) => (
+        <div key={v.org}>
+          <GlyphPlate scene={v.scene} marks={marks} control={false} className="mx-auto md:mx-0" />
+          <h3 className="mt-6 text-2xl font-semibold tracking-[-0.02em]">
+            <a href={v.url} target="_blank" rel="noopener noreferrer" className="text-[var(--text)] decoration-[var(--lit)] decoration-1 underline-offset-4 hover:underline">
+              {v.org}
+            </a>
+          </h3>
+          <p className="mt-2 font-mono text-sm text-[var(--text)]">{v.role}</p>
+          <p className="mt-1 text-[var(--dim)]">{v.what}</p>
+        </div>
+      ))}
     </div>
   );
 }

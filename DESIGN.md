@@ -295,7 +295,7 @@ A one-time, first-visit strip overlaying the top of the page in Dark Panel, typi
 - **Do** gate every animation behind prefers-reduced-motion: no-preference.
 
 ### Don't:
-- **Don't** put more than one glyph scene on a page, or run one faster than 10 frames a second.
+- **Don't** stack glyph scenes: one per page, except the profile, where each company carries its own beside the station. Never run one faster than 10 frames a second.
 - **Don't** place a scene behind body text or use it as a page background.
 - **Don't** set a scene in Martian Mono or use characters outside ASCII in one.
 - **Don't** give Tesar or Daedalus a colour, and don't use Copper or Verdigris as an accent.

@@ -23,7 +23,7 @@ test("a seed changes the terrain", () => {
 });
 
 test("every view fills an exact grid, moves, and repeats for the same frame", () => {
-  for (const view of ["corridor", "search", "contour", "strata", "globe", "radar"] as const) {
+  for (const view of ["site", "corridor", "search", "contour", "strata", "globe", "radar"] as const) {
     const at = (time: number) => renderView(view, { cols: 54, rows: 24, time, marks: 20 });
     assert.equal(at(5).length, 24, view);
     for (const line of text(at(5))) assert.equal(line.length, 54, view);
@@ -31,4 +31,13 @@ test("every view fills an exact grid, moves, and repeats for the same frame", ()
     assert.deepEqual(at(5), at(5), view);
     assert.notDeepEqual(at(5), at(7), view);
   }
+});
+
+test("pick names what each cell shows", () => {
+  const pick = new Int16Array(92 * 38);
+  renderScene({ cols: 92, rows: 38, angle: 0.7, time: 8, oy: 0.5, marks: 5, pick });
+  const ids = new Set(Array.from(pick));
+  for (const id of [0, 1, 2, 3]) assert.ok(ids.has(id), String(id));
+  assert.ok(Array.from(ids).some((id) => id >= 4), "a field mark");
+  assert.ok(Math.max(...Array.from(pick)) <= 8);
 });

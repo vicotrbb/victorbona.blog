@@ -55,14 +55,14 @@ export async function generateMetadata(
       authors: article.authors,
       tags: article.tags,
       siteName: "Victor Bona Blog",
-      images: [ogImage(article.title, "P300 Paper")],
+      images: [ogImage(article.title, "P300 Paper", "search", article.slug)],
     }),
     twitter: withDefaultTwitterImage({
       card: "summary_large_image",
       title: article.title,
       description: article.abstract,
       creator: "@BonaVictor",
-      images: [ogImage(article.title, "P300 Paper")],
+      images: [ogImage(article.title, "P300 Paper", "search", article.slug)],
     }),
     alternates: {
       canonical: `${baseUrl}/articles/${article.slug}`,

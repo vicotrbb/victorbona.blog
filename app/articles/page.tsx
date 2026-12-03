@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     title: "Articles & Papers - Victor Bona",
     description: "Academic papers and technical articles on software engineering, distributed systems, and modern web development.",
     url: `${baseUrl}/articles`,
-    images: [ogImage("Papers", "P300 Papers")],
+    images: [ogImage("Papers", "P300 Papers", "search")],
   }),
   twitter: withDefaultTwitterImage({
     card: "summary_large_image",
     title: "Articles & Papers - Victor Bona",
     description: "Academic papers and technical articles on software engineering, distributed systems, and modern web development.",
-    images: [ogImage("Papers", "P300 Papers")],
+    images: [ogImage("Papers", "P300 Papers", "search")],
   }),
 };
 

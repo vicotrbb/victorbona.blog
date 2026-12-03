@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     title: "Projects - Victor Bona",
     description: "Explore my software projects and open source contributions.",
     url: `${baseUrl}/projects`,
-    images: [ogImage("Systems", "P400 Systems")],
+    images: [ogImage("Systems", "P400 Systems", "corridor")],
   }),
   twitter: withDefaultTwitterImage({
     card: "summary_large_image",
     title: "Projects - Victor Bona",
     description: "Explore my software projects and open source contributions.",
-    images: [ogImage("Systems", "P400 Systems")],
+    images: [ogImage("Systems", "P400 Systems", "corridor")],
   }),
 };
 

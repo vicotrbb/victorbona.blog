@@ -22,7 +22,7 @@ test("personJsonLd has no nulls and names both ventures", () => {
   const json = JSON.stringify(ld);
   assert.ok(!json.includes("null"));
   assert.ok(json.includes('"jobTitle":"CTO & Co-founder, Tesar; CEO & Founder, Daedalus"'));
-  assert.deepEqual(ld.worksFor.map((o) => o.url), ["https://tesar.ai", "https://daedalusorg.com"]);
+  assert.deepEqual(ld.worksFor.map((o) => o.name), ["Tesar", "Daedalus", "Hopper"]);
   assert.ok(json.includes("mailto:victor.bona@hotmail.com"));
   assert.equal(ld["@id"], "https://example.com/#victor-bona");
   assert.ok(!("image" in ld));

@@ -36,7 +36,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   }
 
   const readingTime = getReadingTime(post.content);
-  const imageUrl = blogPostImageUrl(post.metadata, readingTime);
+  const imageUrl = blogPostImageUrl(post.metadata, readingTime, post.slug);
 
   const tags = post.metadata.tags.split(",").map((tag) => tag.trim());
 

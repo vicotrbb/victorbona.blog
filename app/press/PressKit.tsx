@@ -13,17 +13,17 @@ const paths: Record<Lang, string> = { en: "/press", pt: "/press/pt-br" };
 const bios = {
   en: {
     short:
-      "Victor Bona is a Senior Software Engineer at Hopper and a distributed systems specialist. In 8 years he has built financial infrastructure at Amazon, Valari (YC W22) and Deel, founded and sold the Kubernetes platform Guara Cloud, and publishes independent research on observability and messaging systems. He is based in Blumenau, Brazil.",
+      "Victor Bona is CTO and co-founder of Tesar, founder and CEO of Daedalus, and a Senior Software Engineer at Hopper. He is a distributed systems specialist. In 8 years he has built financial infrastructure at Amazon, Valari (YC W22) and Deel, founded and sold the Kubernetes platform Guara Cloud, and publishes independent research on observability and messaging systems. He is based in Blumenau, Brazil.",
     long: [
-      "Victor Bona is a Senior Software Engineer at Hopper and a distributed systems specialist with 8 years of experience building software where correctness matters. At Amazon he worked on the Brazilian fintech team, building systems for the company's financial and regulatory obligations. As the first founding engineer at Valari (YC W22), a Latin American banking-as-a-service company, he designed its distributed architecture and rebuilt its ledger within one week after a third-party provider shut down. He later built payroll and HR features at Deel.",
+      "Victor Bona is CTO and co-founder of Tesar, founder and CEO of Daedalus, and a Senior Software Engineer at Hopper. He is a distributed systems specialist with 8 years of experience building software where correctness matters. At Amazon he worked on the Brazilian fintech team, building systems for the company's financial and regulatory obligations. As the first founding engineer at Valari (YC W22), a Latin American banking-as-a-service company, he designed its distributed architecture and rebuilt its ledger within one week after a third-party provider shut down. He later built payroll and HR features at Deel.",
       "In 2026 he founded Guara Cloud, a Kubernetes platform hosted in São Paulo and billed in reais, built it as its sole engineer and sold it the same year. He maintains open-source Rust projects, including the Nidus backend framework and the E-Navigator eBPF agent, and publishes reproducible research on distributed tracing and message brokers, with DOI-registered preprints on Zenodo. He is based in Blumenau, Brazil, and gives interviews in Portuguese and English.",
     ],
   },
   pt: {
     short:
-      "Victor Bona é Engenheiro de Software Sênior na Hopper e especialista em sistemas distribuídos. Em 8 anos de carreira, construiu infraestrutura financeira na Amazon, na Valari (YC W22) e na Deel, fundou e vendeu a plataforma Kubernetes Guara Cloud e publica pesquisas independentes sobre observabilidade e sistemas de mensageria. Vive em Blumenau, Santa Catarina.",
+      "Victor Bona é CTO e cofundador da Tesar, fundador e CEO da Daedalus e Engenheiro de Software Sênior na Hopper. É especialista em sistemas distribuídos. Em 8 anos de carreira, construiu infraestrutura financeira na Amazon, na Valari (YC W22) e na Deel, fundou e vendeu a plataforma Kubernetes Guara Cloud e publica pesquisas independentes sobre observabilidade e sistemas de mensageria. Vive em Blumenau, Santa Catarina.",
     long: [
-      "Victor Bona é Engenheiro de Software Sênior na Hopper e especialista em sistemas distribuídos, com 8 anos de experiência construindo software em que a correção é inegociável. Na Amazon, integrou o time de fintech no Brasil, desenvolvendo sistemas para as obrigações financeiras e regulatórias da empresa. Como primeiro engenheiro fundador da Valari (YC W22), empresa latino-americana de banking-as-a-service, desenhou a arquitetura distribuída e reconstruiu o ledger da empresa em uma semana após o encerramento de um fornecedor. Depois, desenvolveu funcionalidades de folha de pagamento e RH na Deel.",
+      "Victor Bona é CTO e cofundador da Tesar, fundador e CEO da Daedalus e Engenheiro de Software Sênior na Hopper. É especialista em sistemas distribuídos, com 8 anos de experiência construindo software em que a correção é inegociável. Na Amazon, integrou o time de fintech no Brasil, desenvolvendo sistemas para as obrigações financeiras e regulatórias da empresa. Como primeiro engenheiro fundador da Valari (YC W22), empresa latino-americana de banking-as-a-service, desenhou a arquitetura distribuída e reconstruiu o ledger da empresa em uma semana após o encerramento de um fornecedor. Depois, desenvolveu funcionalidades de folha de pagamento e RH na Deel.",
       "Em 2026, fundou a Guara Cloud, plataforma Kubernetes hospedada em São Paulo e cobrada em reais, construiu-a como único engenheiro e a vendeu no mesmo ano. Mantém projetos open source em Rust, como o framework backend Nidus e o agente eBPF E-Navigator, e publica pesquisas reprodutíveis sobre rastreamento distribuído e brokers de mensagens, com preprints registrados com DOI no Zenodo. Vive em Blumenau (SC) e concede entrevistas em português e inglês.",
     ],
   },
@@ -35,7 +35,7 @@ const copy = {
     lede: "Everything needed to introduce, interview or feature Victor Bona. Bios are written in third person and can be used as is.",
     switchLabel: "Português",
     facts: [
-      ["Role", `Senior Software Engineer, ${profile.worksFor}`],
+      ["Role", `${profile.oneLiner} · Senior Software Engineer, ${profile.worksFor}`],
       ["Focus", "Distributed systems, observability, financial infrastructure"],
       ["Experience", `${profile.yearsExperience} years · Amazon, Valari (YC W22), Deel, Hopper`],
       ["Based in", "Blumenau, Brazil (UTC−3)"],
@@ -94,7 +94,7 @@ const copy = {
     lede: "Tudo o que é preciso para apresentar, entrevistar ou citar Victor Bona. As biografias estão em terceira pessoa e podem ser usadas sem edição.",
     switchLabel: "English",
     facts: [
-      ["Cargo", `Engenheiro de Software Sênior, ${profile.worksFor}`],
+      ["Cargo", `CTO e cofundador, Tesar · CEO e fundador, Daedalus · Engenheiro de Software Sênior, ${profile.worksFor}`],
       ["Foco", "Sistemas distribuídos, observabilidade, infraestrutura financeira"],
       ["Experiência", `${profile.yearsExperience} anos · Amazon, Valari (YC W22), Deel, Hopper`],
       ["Base", "Blumenau, SC (UTC−3)"],

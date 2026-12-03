@@ -25,11 +25,13 @@ const plates = {
   cover: { view: "contour", time: 3 },
   compendium: { view: "strata", time: 8 },
   station: { view: "globe", time: 2 },
+  tesar: { view: "site", time: 0 },
+  daedalus: { view: "search", time: 13 },
   lost: { view: "radar", time: 1, rows: 15 },
 } satisfies Record<string, { view: View; time: number; rows?: number }>;
 
-export function GlyphPlate({ scene, seed, marks, className = "" }: { scene: keyof typeof plates; seed?: string; marks?: number; className?: string }) {
+export function GlyphPlate({ scene, seed, marks, control, className = "" }: { scene: keyof typeof plates; seed?: string; marks?: number; control?: boolean; className?: string }) {
   const { view, ...rest } = plates[scene];
   const frame: Frame = { cols: 54, rows: 24, marks, seed: seed ? seedOf(seed) : 0, ...rest };
-  return <GlyphBlock view={view} frame={frame} initial={renderView(view, frame)} className={className} />;
+  return <GlyphBlock view={view} frame={frame} initial={renderView(view, frame)} control={control} className={className} />;
 }
