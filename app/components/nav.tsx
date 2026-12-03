@@ -72,7 +72,7 @@ export function Navbar() {
         <button
           type="button"
           data-terminal-open
-          aria-label="Open terminal"
+          aria-label={`Open terminal ${shortcut}`}
           className="order-2 -ml-6 inline-flex min-h-8 min-w-8 items-center justify-center border border-[var(--line)] px-2 py-1 font-mono text-xs text-[var(--dim)] transition-colors duration-150 hover:border-[var(--line-strong)] hover:text-[var(--text)] lg:order-3"
         >
           <kbd>{shortcut}</kbd>

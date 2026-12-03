@@ -462,7 +462,12 @@ table {
   white-space: pre;
   color: var(--rule);
   user-select: none;
+  position: relative;
+  width: max-content;
 }
+/* The first layer gives the grid its size; the others lie exactly on top of it. */
+.glyph > pre { margin: 0; font: inherit; line-height: inherit; white-space: pre; }
+.glyph > pre + pre { position: absolute; inset: 0; }
 .g-d { color: var(--line-strong); }
 .g-p { color: var(--rule); }
 .g-m { color: var(--ground); }
@@ -472,7 +477,7 @@ table {
 .g-v { color: var(--verd); }
 .g-t { color: var(--text); }
 /* Lit is heavier, and in a scene the live cells carry a little bloom. */
-.g-l, .g-c, .g-e, .g-v, .g-t { font-weight: 700; }
+.glyph > .g-l, .glyph > .g-c, .glyph > .g-e, .glyph > .g-v, .glyph > .g-t, span.g-c, span.g-v, span.g-t { font-weight: 700; }
 .g-l { text-shadow: 0 0 8px rgb(77 255 143 / 0.55); }
 .g-e { text-shadow: 0 0 8px rgb(242 178 126 / 0.6); }
 

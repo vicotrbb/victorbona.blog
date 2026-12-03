@@ -58,13 +58,13 @@ export default async function Page() {
             <ContactCommand variant="hero" />
             <a
               href="/about"
-              className="font-mono text-sm text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
+              className="-my-2 inline-block py-2 font-mono text-sm text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
             >
               <span aria-hidden="true">$ </span>cd /about
             </a>
             <a
               href="/now"
-              className="font-mono text-sm text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
+              className="-my-2 inline-block py-2 font-mono text-sm text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
             >
               <span aria-hidden="true">$ </span>cd /now
             </a>

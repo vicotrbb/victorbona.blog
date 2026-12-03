@@ -1,17 +1,20 @@
 import { renderView, seedOf, type Frame, type Run, type View } from "app/lib/glyph";
 import { GlyphBlock } from "./GlyphScene";
 
-// No hooks here: the server renders stills with it and the live twin reuses it on the client.
+const TONES = ["d", "p", "m", "l", "c", "e", "v", "t"] as const;
+
+// No hooks here: the server renders first frames with it and the live scenes reuse it.
+// One full-grid layer per tone, stacked. A frame only swaps text inside boxes that never
+// move, so a running scene causes no layout shift (runs as inline spans did, ten times a second).
 export function GlyphLines({ lines }: { lines: Run[][] }) {
   return (
-    <pre className="glyph" aria-hidden="true">
-      {lines.map((line, y) => (
-        <span key={y}>
-          {line.map((run, x) => (run.tone ? <span key={x} className={`g-${run.tone}`}>{run.text}</span> : run.text))}
-          {"\n"}
-        </span>
+    <div className="glyph" aria-hidden="true">
+      {TONES.map((tone) => (
+        <pre key={tone} className={`g-${tone}`}>
+          {lines.map((line) => line.map((run) => (run.tone === tone ? run.text : " ".repeat(run.text.length))).join("")).join("\n")}
+        </pre>
       ))}
-    </pre>
+    </div>
   );
 }
 

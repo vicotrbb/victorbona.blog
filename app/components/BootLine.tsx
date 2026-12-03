@@ -53,17 +53,11 @@ export function BootLine({ systems, papers }: { systems: number; papers: number 
         }`}
       >
         <span className="mx-auto block max-w-[var(--max-shell)] truncate px-4 py-2 sm:px-6 lg:px-8">
-          {shown === text.length ? (
-            <>
-              {text.slice(0, -"ready".length)}
-              <span className="text-[var(--lit)]">ready</span>
-            </>
-          ) : (
-            <>
-              {text.slice(0, shown)}
-              <span className="text-[var(--lit)]">▍</span>
-            </>
-          )}
+          {/* The whole line is laid out once and uncovered by a clip, so typing moves nothing. */}
+          <span className="inline-block" style={{ clipPath: `inset(0 calc(100% - ${shown}ch) 0 0)` }}>
+            {text.slice(0, -"ready".length)}
+            <span className="text-[var(--lit)]">ready</span>
+          </span>
         </span>
       </p>
     </div>

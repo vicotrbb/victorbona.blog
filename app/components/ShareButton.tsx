@@ -92,7 +92,7 @@ export function ShareButton({
         type="button"
         onClick={share}
         aria-expanded={showDropdown}
-        className="font-mono text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
+        className="-my-2 py-2 font-mono text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
       >
         {copied ? "link copied" : "share"}
       </button>

@@ -17,7 +17,7 @@ export function CopyButton({ text, label, done }: { text: string; label: string;
     <button
       type="button"
       onClick={copy}
-      className="font-mono text-xs text-[var(--dim)] transition-colors duration-150 hover:text-[var(--lit)] sm:text-sm"
+      className="-my-2 py-2 font-mono text-xs text-[var(--dim)] transition-colors duration-150 hover:text-[var(--lit)] sm:text-sm"
     >
       <span aria-live="polite">{copied ? done : label}</span>
     </button>

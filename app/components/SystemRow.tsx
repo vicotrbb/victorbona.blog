@@ -94,7 +94,7 @@ export function SystemRow({ project, caseStudy, github }: { project: Project; ca
                 aria-expanded={expanded}
                 aria-controls={detailsId}
                 onClick={() => setExpanded((value) => !value)}
-                className="text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
+                className="-my-2 py-2 text-[var(--dim)] transition-colors duration-150 hover:text-[var(--text)]"
               >
                 {expanded ? "- details" : "+ details"}
               </button>
