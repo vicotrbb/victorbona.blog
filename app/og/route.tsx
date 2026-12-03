@@ -127,7 +127,7 @@ export async function GET(request: Request) {
         <div tw="mt-6 flex items-baseline justify-between text-2xl">
           {/* The home card's title is already the name, so its footer carries the role instead. */}
           <span style={isHome ? { color: colors.dim } : { fontWeight: 600 }}>
-            {isHome ? `${profile.timeline[0].role} @ ${profile.worksFor}` : profile.name}
+            {isHome ? profile.oneLiner : profile.name}
           </span>
           <span tw="text-xl" style={{ fontFamily: "Mono", color: colors.dim }}>
             blog.victorbona.dev

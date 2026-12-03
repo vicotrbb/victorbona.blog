@@ -1,3 +1,4 @@
+import { GlyphPlate } from "app/components/Glyph";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getArticles, getArticleBySlug, toBibtex } from "../articles";
@@ -122,7 +123,8 @@ export default async function ArticlePage(props: ArticlePageProps) {
         }}
       />
 
-      <header className="border-b border-[var(--line)] pb-8">
+      <header className="flex flex-col gap-8 border-b border-[var(--line)] pb-8 md:flex-row md:items-start md:justify-between md:gap-12">
+        <div className="min-w-0">
         <Link
           href="/articles"
           className="font-mono text-sm text-[var(--dim)] decoration-1 underline-offset-4 transition-colors duration-150 hover:text-[var(--text)] hover:underline"
@@ -132,6 +134,8 @@ export default async function ArticlePage(props: ArticlePageProps) {
         <h1 className="mt-4 max-w-[30ch] text-[clamp(1.75rem,1.3rem+2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance text-[var(--text)]">
           {article.title}
         </h1>
+        </div>
+        <GlyphPlate scene="proof" seed={article.slug} className="mx-auto shrink-0 md:mx-0" />
       </header>
 
       <div className="mt-10 grid gap-10 md:grid-cols-[17rem_minmax(0,var(--measure))] md:gap-12">

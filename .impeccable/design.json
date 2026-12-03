@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-21T19:58:12.127629+00:00",
+  "generatedAt": "2026-12-03T03:06:14.234Z",
   "title": "Design System: Victor Bona",
   "extensions": {
     "colorMeta": {
@@ -65,8 +65,8 @@
         ]
       },
       "rule": {
-        "role": "neutral",
-        "displayName": "Instrument Stroke",
+        "role": "primary",
+        "displayName": "Phosphor Low",
         "canonical": "#2a7a4c",
         "tonalRamp": [
           "oklch(15% 0.1 155)",
@@ -77,6 +77,66 @@
           "oklch(74% 0.1 155)",
           "oklch(85% 0.1 155)",
           "oklch(95% 0.1 155)"
+        ]
+      },
+      "ground": {
+        "role": "primary",
+        "displayName": "Phosphor Mid",
+        "canonical": "#3fb56d",
+        "tonalRamp": [
+          "oklch(15% 0.15 152)",
+          "oklch(26% 0.15 152)",
+          "oklch(38% 0.15 152)",
+          "oklch(50% 0.15 152)",
+          "oklch(62% 0.15 152)",
+          "oklch(74% 0.15 152)",
+          "oklch(85% 0.15 152)",
+          "oklch(95% 0.15 152)"
+        ]
+      },
+      "lit": {
+        "role": "primary",
+        "displayName": "Phosphor",
+        "canonical": "#4dff8f",
+        "tonalRamp": [
+          "oklch(15% 0.2 152)",
+          "oklch(26% 0.2 152)",
+          "oklch(38% 0.2 152)",
+          "oklch(50% 0.2 152)",
+          "oklch(62% 0.2 152)",
+          "oklch(74% 0.2 152)",
+          "oklch(85% 0.2 152)",
+          "oklch(95% 0.2 152)"
+        ]
+      },
+      "copper": {
+        "role": "secondary",
+        "displayName": "Copper",
+        "canonical": "#d07532",
+        "tonalRamp": [
+          "oklch(15% 0.14 55)",
+          "oklch(26% 0.14 55)",
+          "oklch(38% 0.14 55)",
+          "oklch(50% 0.14 55)",
+          "oklch(62% 0.14 55)",
+          "oklch(74% 0.14 55)",
+          "oklch(85% 0.14 55)",
+          "oklch(95% 0.14 55)"
+        ]
+      },
+      "verd": {
+        "role": "secondary",
+        "displayName": "Verdigris",
+        "canonical": "#5cc3a6",
+        "tonalRamp": [
+          "oklch(15% 0.09 175)",
+          "oklch(26% 0.09 175)",
+          "oklch(38% 0.09 175)",
+          "oklch(50% 0.09 175)",
+          "oklch(62% 0.09 175)",
+          "oklch(74% 0.09 175)",
+          "oklch(85% 0.09 175)",
+          "oklch(95% 0.09 175)"
         ]
       },
       "text": {
@@ -109,23 +169,8 @@
           "oklch(95% 0.04 158)"
         ]
       },
-      "lit": {
-        "role": "primary",
-        "displayName": "Phosphor",
-        "canonical": "#4dff8f",
-        "tonalRamp": [
-          "oklch(15% 0.2 152)",
-          "oklch(26% 0.2 152)",
-          "oklch(38% 0.2 152)",
-          "oklch(50% 0.2 152)",
-          "oklch(62% 0.2 152)",
-          "oklch(74% 0.2 152)",
-          "oklch(85% 0.2 152)",
-          "oklch(95% 0.2 152)"
-        ]
-      },
       "warn": {
-        "role": "secondary",
+        "role": "tertiary",
         "displayName": "Signal Amber",
         "canonical": "#e8c45c",
         "tonalRamp": [
@@ -188,15 +233,15 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The home one-liner only."
+        "purpose": "The home headline, one sentence per line; the profile name runs larger."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Archive and article page titles; archives carry their page address inline in mono."
+        "purpose": "Archive, post and paper titles; archives carry their page address inline in mono."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Row names, featured paper, contact panel heading."
+        "purpose": "Featured paper title, timeline roles."
       },
       "body": {
         "displayName": "Body",
@@ -208,7 +253,11 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Mono machine data: dates, counts, statuses, tags, nav codes. Tabular numerals."
+        "purpose": "Mono machine data: dates, counts, statuses, tags, nav codes, legend cells. Tabular numerals."
+      },
+      "glyph": {
+        "displayName": "Glyph",
+        "purpose": "Scene bands in the platform monospace, pure ASCII, never wrapping. The home scene scales its cell to the column."
       }
     },
     "shadows": [
@@ -218,26 +267,26 @@
         "purpose": "Terminal dialog only."
       },
       {
-        "name": "phosphor-bloom",
-        "value": "drop-shadow(0 0 3px rgb(77 255 143 / 0.9)) drop-shadow(0 0 10px rgb(77 255 143 / 0.45))",
-        "purpose": "Ring core, active orbit, hovered node, heartbeat pulse (home hero)."
-      },
-      {
         "name": "prompt-glow",
         "value": "0 0 10px rgb(77 255 143 / 0.6)",
-        "purpose": "text-shadow on terminal prompts; hero contact uses 0 0 14px at 0.55."
+        "purpose": "text-shadow on terminal prompts; the hero contact command uses 0 0 14px at 0.55."
       }
     ],
     "motion": [
       {
+        "name": "scene-orbit",
+        "value": "100ms interval; angle +0.012rad and time +0.1 per frame",
+        "purpose": "Home scene only: camera orbit and satellite pass at 10 frames a second. Stops off screen, when paused, and never starts under reduced motion."
+      },
+      {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Ring isolation (240ms), terminal unroll (180ms clip-path), heartbeat pulse (3.2s loop)."
+        "purpose": "Terminal unroll (180ms clip-path)."
       },
       {
         "name": "hover-color",
         "value": "150ms ease",
-        "purpose": "Color and border transitions on links, nav and buttons."
+        "purpose": "Colour and border transitions on links, nav, legend cells and buttons."
       },
       {
         "name": "boot-fade",
@@ -267,9 +316,57 @@
         "name": "compendium-grid",
         "value": "64rem"
       }
-    ]
+    ],
+    "glyph": {
+      "ramp": ".,:;-=+*#%@",
+      "grids": {
+        "home": "92x32",
+        "homeSmall": "60x24 below 640px",
+        "band": "190x9 at 11px, cropped and centred"
+      },
+      "cellAdvance": "0.6021em (used to size the home scene: 100cqw / (cols * 0.6021))",
+      "tones": {
+        "p": "rule",
+        "m": "ground",
+        "l": "lit",
+        "c": "copper",
+        "v": "verd",
+        "t": "text"
+      },
+      "layers": {
+        "compendium": "terrain, ramp characters, tones p/m/l by luminance",
+        "systems": "pipeline =, towers | capped T, cables ~, tone c",
+        "writing": "field marks +, one per post, tone t",
+        "papers": "satellite <o> and beam :, tone v; the cell it lands on turns l"
+      },
+      "scenes": [
+        "systems",
+        "papers",
+        "writing",
+        "compendium",
+        "station",
+        "lost",
+        "cover"
+      ]
+    }
   },
   "components": [
+    {
+      "name": "Glyph Scene",
+      "kind": "custom",
+      "refersTo": "glyph-scene",
+      "description": "The synthetic site as a still: terrain in three phosphor steps, copper assets, verdigris satellite, text field marks. Always aria-hidden.",
+      "html": "<div class=\"ds-glyph-fit\"><pre class=\"ds-glyph\" aria-hidden=\"true\">                                                                                            \n                                 <span class=\"ds-g-v\">&lt;o&gt;</span>                                                        \n                                  <span class=\"ds-g-v\">:</span>         <span class=\"ds-g-l\">*####**</span><span class=\"ds-g-m\">**</span>                                       \n                                  <span class=\"ds-g-v\">:</span>       <span class=\"ds-g-c\">T~</span><span class=\"ds-g-l\">###**</span><span class=\"ds-g-m\">***+++</span>                                     \n                                  <span class=\"ds-g-v\">:</span>     <span class=\"ds-g-m\">**</span><span class=\"ds-g-c\">|~~</span><span class=\"ds-g-l\">*</span><span class=\"ds-g-m\">****++++===</span>                                   \n                                  <span class=\"ds-g-v\">:</span>    <span class=\"ds-g-m\">+**</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">**</span><span class=\"ds-g-c\">~~</span><span class=\"ds-g-m\">*+++++====</span><span class=\"ds-g-p\">-</span>                                  \n                                  <span class=\"ds-g-v\">:</span>   <span class=\"ds-g-m\">++****+++</span><span class=\"ds-g-c\">~T~</span><span class=\"ds-g-m\">+=====</span><span class=\"ds-g-p\">---</span>                                 \n                                  <span class=\"ds-g-v\">:</span>  <span class=\"ds-g-m\">+++++++++++</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">=</span><span class=\"ds-g-c\">~~~</span><span class=\"ds-g-m\">=--</span><span class=\"ds-g-p\">---;</span>                                \n                                  <span class=\"ds-g-v\">:</span> <span class=\"ds-g-m\">====+=======</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">===</span><span class=\"ds-g-c\">~~~~</span><span class=\"ds-g-p\">--;;;</span>                               \n                                  <span class=\"ds-g-l\">-</span><span class=\"ds-g-m\">-============-----</span><span class=\"ds-g-p\">---</span><span class=\"ds-g-c\">~~~~~</span><span class=\"ds-g-p\">:</span>                              \n                          <span class=\"ds-g-m\">---</span><span class=\"ds-g-p\">---------------------------;;;</span><span class=\"ds-g-c\">|~~</span><span class=\"ds-g-p\">:</span>        <span class=\"ds-g-c\">T~</span>                   \n                        <span class=\"ds-g-m\">-----</span><span class=\"ds-g-p\">--------;;;;;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">-;-</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">---</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;;</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-p\">;:</span><span class=\"ds-g-c\">~~~~~</span>  <span class=\"ds-g-c\">~~|</span> <span class=\"ds-g-c\">~~~~~~~~T</span>          \n                      <span class=\"ds-g-p\">-------------;;;;;;;;;;;;</span><span class=\"ds-g-l\">%%####</span><span class=\"ds-g-p\">;;;;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">:,</span> <span class=\"ds-g-c\">~~~</span>  <span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">+++++++++</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">===</span>       \n                     <span class=\"ds-g-p\">-----------</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">--</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;;;</span><span class=\"ds-g-l\">%%###</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-l\">#*</span><span class=\"ds-g-m\">*</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;;;;;;;::</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-l\">##</span><span class=\"ds-g-m\">+</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">++</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">+++</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">++=</span><span class=\"ds-g-c\">|</span><span class=\"ds-g-m\">=====</span>     \n      <span class=\"ds-g-m\">===-</span><span class=\"ds-g-p\">-;;</span>      <span class=\"ds-g-p\">;;;;;;;;----------;;;;;;</span><span class=\"ds-g-l\">%%#</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-l\">###*</span><span class=\"ds-g-m\">**++++</span><span class=\"ds-g-p\">;;---;;;</span><span class=\"ds-g-l\">#####</span><span class=\"ds-g-m\">=================--</span>   \n     <span class=\"ds-g-m\">====</span><span class=\"ds-g-p\">---;;</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">::::;;;;;;;;;;;--------</span><span class=\"ds-g-m\">-=</span><span class=\"ds-g-l\">##</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-l\">###**</span><span class=\"ds-g-m\">***++++===</span><span class=\"ds-g-p\">::;</span><span class=\"ds-g-m\">=</span><span class=\"ds-g-p\">:</span><span class=\"ds-g-l\">**</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">==**===============----</span>  \n    <span class=\"ds-g-m\">====--</span><span class=\"ds-g-p\">--;;:</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">:::::::;;;;;;;;---</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">-==</span><span class=\"ds-g-l\">*##***</span><span class=\"ds-g-m\">****++++++===-</span><span class=\"ds-g-p\">-:::</span><span class=\"ds-g-l\">*</span>  <span class=\"ds-g-m\">*+</span><span class=\"ds-g-p\">-</span><span class=\"ds-g-m\">+</span><span class=\"ds-g-p\">--</span><span class=\"ds-g-m\">-----======----</span>     \n   <span class=\"ds-g-m\">====---</span><span class=\"ds-g-p\">---;;:</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">,,</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">:::</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">:;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;;;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">---</span><span class=\"ds-g-m\">==+</span><span class=\"ds-g-l\">*</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">*****++++++++====-</span><span class=\"ds-g-p\">--;;;</span><span class=\"ds-g-m\">+++</span><span class=\"ds-g-p\">;</span><span class=\"ds-g-m\">+</span><span class=\"ds-g-p\">;</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">;-------</span><span class=\"ds-g-m\">-------</span>       \n     <span class=\"ds-g-m\">=----</span><span class=\"ds-g-p\">----;;;</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">,,,,,:::::;;;--</span><span class=\"ds-g-m\">==*+++++++++++++=====--</span><span class=\"ds-g-p\">--;;;;::::::;;;;;;;--------</span>        \n       <span class=\"ds-g-m\">--------</span><span class=\"ds-g-p\">---</span><span class=\"ds-g-c\">===</span><span class=\"ds-g-p\">,,</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-p\">,</span><span class=\"ds-g-c\">==========</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">==</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">==+</span><span class=\"ds-g-t\">+</span><span class=\"ds-g-m\">===========-</span><span class=\"ds-g-p\">----;;;::::::::::;;;;;;;----</span>         \n         <span class=\"ds-g-m\">---=======+++++</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-m\">++======</span><span class=\"ds-g-c\">=====</span><span class=\"ds-g-m\">============----</span><span class=\"ds-g-p\">--;;;;::::,,,,:::::;;;;;;---</span>         \n             <span class=\"ds-g-m\">=====++++=+==========----</span><span class=\"ds-g-c\">===</span><span class=\"ds-g-p\">---------------;;;;;:::,,,,,,,,:::::;;;;</span>           \n                       <span class=\"ds-g-m\">=========--</span><span class=\"ds-g-p\">------</span><span class=\"ds-g-c\">====</span><span class=\"ds-g-p\">---------;;;;;;;::::,,,,,,,,,,:::::;;</span>           \n                         <span class=\"ds-g-m\">===----</span><span class=\"ds-g-p\">------;;;;;</span><span class=\"ds-g-c\">===</span><span class=\"ds-g-p\">;;;;;;;;;;;;;;::::,,,,...,,,,::::;</span>            \n                           <span class=\"ds-g-m\">-</span><span class=\"ds-g-p\">--------;;;;;;;;;;</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">;;;;;;;;;;;;;::::,,,.....,,,,::</span>             \n                             <span class=\"ds-g-p\">------;;;;;;;::::::</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-l\">*</span><span class=\"ds-g-p\">;;;;;;;;;::::::,,,.....,,,,</span>              \n                              <span class=\"ds-g-p\">-;;;;;;;;;;;:::::</span><span class=\"ds-g-l\">****</span><span class=\"ds-g-m\">*+</span><span class=\"ds-g-c\">==</span><span class=\"ds-g-p\">:;;;;;;;:::::,,.....,,</span>               \n                                <span class=\"ds-g-p\">;;;;;;;;;;;;:</span><span class=\"ds-g-m\">****++++==</span><span class=\"ds-g-c\">=======</span><span class=\"ds-g-p\">;;;;;::,,,...,</span>                \n                                 <span class=\"ds-g-p\">;;;;;;---</span><span class=\"ds-g-m\">=++++========-</span><span class=\"ds-g-p\">-;;;;;;;;</span>                           \n                                   <span class=\"ds-g-p\">;---</span><span class=\"ds-g-m\">-===</span>   <span class=\"ds-g-p\">;;-;---------;;;</span>                              \n                                                                                            \n                                                                                            </pre></div>",
+      "css": ".ds-glyph-fit { display:flex; justify-content:center; container-type:inline-size; overflow:hidden; background:var(--bg,#020604); } .ds-glyph { margin:0; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:calc(100cqw / (92 * 0.6021)); line-height:1.05; white-space:pre; color:var(--rule,#2a7a4c); user-select:none; } .ds-g-p { color:var(--rule,#2a7a4c); } .ds-g-m { color:var(--ground,#3fb56d); } .ds-g-l { color:var(--lit,#4dff8f); } .ds-g-c { color:var(--copper,#d07532); } .ds-g-v { color:var(--verd,#5cc3a6); } .ds-g-t { color:var(--text,#d8e8de); }"
+    },
+    {
+      "name": "Scene Legend",
+      "kind": "nav",
+      "refersTo": "legend-cell",
+      "description": "Home only: one cell per track with the glyph that draws it, the track and its real count. Hover or focus isolates the layer in the scene.",
+      "html": "<ol class=\"ds-legend\"><li><a href=\"#\"><span class=\"ds-lg-c\" aria-hidden=\"true\">=</span><span>systems</span><b>21</b></a></li><li><a href=\"#\"><span class=\"ds-lg-v\" aria-hidden=\"true\">&lt;o&gt;</span><span>papers</span><b>7</b></a></li><li><a href=\"#\"><span class=\"ds-lg-t\" aria-hidden=\"true\">+</span><span>writing</span><b>45</b></a></li><li><a href=\"#\"><span class=\"ds-lg-m\" aria-hidden=\"true\">#</span><span>compendium</span><b>170</b></a></li></ol>",
+      "css": ".ds-legend { display:grid; grid-template-columns:1fr 1fr; list-style:none; margin:0; padding:0; border-left:1px solid var(--line,#15241b); border-top:1px solid var(--line,#15241b); background:var(--bg,#020604); font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.75rem; } .ds-legend li { border-right:1px solid var(--line,#15241b); border-bottom:1px solid var(--line,#15241b); } .ds-legend a { display:flex; align-items:baseline; gap:8px; padding:12px; color:var(--dim,#6f8f7c); text-decoration:none; transition:color 150ms; } .ds-legend a:hover, .ds-legend a:focus-visible { color:var(--text,#d8e8de); font-weight:700; } .ds-legend a:focus-visible { outline:1px solid var(--lit,#4dff8f); outline-offset:3px; } .ds-legend b { margin-left:auto; font-weight:400; color:var(--text,#d8e8de); font-variant-numeric:tabular-nums; } .ds-lg-c { color:var(--copper,#d07532); } .ds-lg-v { color:var(--verd,#5cc3a6); } .ds-lg-t { color:var(--text,#d8e8de); } .ds-lg-m { color:var(--ground,#3fb56d); }"
+    },
     {
       "name": "Contact Command (hero)",
       "kind": "button",
@@ -282,15 +379,15 @@
       "name": "Contact Command (inline)",
       "kind": "button",
       "refersTo": "contact-inline",
-      "description": "Contact in panels, footer and 404: lit command plus dim address.",
-      "html": "<a class=\"ds-contact-inline\" href=\"#\"><span aria-hidden=\"true\">$</span> contact <span class=\"ds-contact-addr\">victor.bona@hotmail.com</span></a>",
+      "description": "Contact on the profile, footer and 404: lit command plus dim address.",
+      "html": "<a class=\"ds-contact-inline\" href=\"#\"><span aria-hidden=\"true\">$</span> contact <span class=\"ds-contact-addr\">name@example.com</span></a>",
       "css": ".ds-contact-inline { font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; font-weight:600; color:var(--lit,#4dff8f); text-decoration:none; text-underline-offset:4px; } .ds-contact-inline:hover { text-decoration:underline 1px; } .ds-contact-addr { font-weight:400; color:var(--dim,#6f8f7c); } .ds-contact-inline:focus-visible { outline:1px solid var(--lit,#4dff8f); outline-offset:3px; }"
     },
     {
       "name": "Page Address Nav",
       "kind": "nav",
       "refersTo": "nav-address",
-      "description": "Teletext page addresses; current page gets a lit code and a phosphor underline.",
+      "description": "Teletext page addresses P100 to P600; current page gets a lit code and a phosphor underline.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a ds-current\" href=\"#\"><span class=\"ds-code\">P100</span>Home</a><a class=\"ds-nav-a\" href=\"#\"><span class=\"ds-code\">P200</span>Profile</a><a class=\"ds-nav-a\" href=\"#\"><span class=\"ds-code\">P300</span>Papers</a><span class=\"ds-key\"><kbd>&#8984;K</kbd></span></nav>",
       "css": ".ds-nav { display:flex; align-items:center; border-bottom:1px solid var(--line,#15241b); background:var(--bg,#020604); } .ds-nav-a { display:flex; gap:8px; align-items:baseline; padding:12px; margin-bottom:-1px; border-bottom:1px solid transparent; color:var(--dim,#6f8f7c); font-size:0.875rem; text-decoration:none; transition:color 150ms; } .ds-nav-a:hover { color:var(--text,#d8e8de); } .ds-nav-a:focus-visible { outline:1px solid var(--lit,#4dff8f); outline-offset:3px; } .ds-code { font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.75rem; } .ds-current { color:var(--text,#d8e8de); border-bottom-color:var(--lit,#4dff8f); } .ds-current .ds-code { color:var(--lit,#4dff8f); font-weight:700; } .ds-key { margin-left:auto; min-height:32px; min-width:32px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line,#15241b); padding:4px 8px; font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.75rem; color:var(--dim,#6f8f7c); }"
     },
@@ -305,10 +402,10 @@
     {
       "name": "Status Row",
       "kind": "custom",
-      "refersTo": "status-table",
-      "description": "Ruled mono row with the stroke grammar: solid live, dashed maintained, dotted archived.",
-      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><a href=\"#\">Trace Sampling at the Collector Boundary</a><span class=\"ds-st\"><i class=\"ds-stroke ds-live\"></i><b class=\"ds-s-live\">live</b></span><time>2026-09-29</time></div><div class=\"ds-row\"><a href=\"#\">Purple Wolf</a><span class=\"ds-st\"><i class=\"ds-stroke ds-maint\"></i><b>maintained</b></span><time>2025-11-02</time></div><div class=\"ds-row\"><a href=\"#\">Old prototype</a><span class=\"ds-st\"><i class=\"ds-stroke ds-arch\"></i><b class=\"ds-s-arch\">archived</b></span><time>2023-04-10</time></div></div>",
-      "css": ".ds-row { display:grid; grid-template-columns:1fr auto auto; gap:16px; align-items:baseline; padding:12px 0; border-top:1px solid var(--line,#15241b); font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; color:var(--dim,#6f8f7c); } .ds-row a { font-family:var(--font-sans,'Schibsted Grotesk'), ui-sans-serif, sans-serif; font-size:1rem; color:var(--text,#d8e8de); text-decoration:none; text-underline-offset:4px; text-decoration-color:var(--lit,#4dff8f); } .ds-row a:hover { text-decoration-line:underline; } .ds-row a:focus-visible { outline:1px solid var(--lit,#4dff8f); outline-offset:3px; } .ds-st { display:flex; gap:8px; align-items:center; } .ds-st b { font-weight:400; color:var(--text,#d8e8de); } .ds-st b.ds-s-live { color:var(--lit,#4dff8f); } .ds-st b.ds-s-arch { color:var(--dim,#6f8f7c); } .ds-stroke { display:block; width:24px; border-top:1px solid; } .ds-live { border-color:var(--lit,#4dff8f); } .ds-maint { border-style:dashed; border-color:var(--line-strong,#1f5c3a); } .ds-arch { border-style:dotted; border-color:var(--line-strong,#1f5c3a); } .ds-row time { font-variant-numeric:tabular-nums; }"
+      "refersTo": "kind-system",
+      "description": "Ruled mono row: the KIND word carries the channel colour, the stroke carries status (solid live, dashed maintained, dotted archived).",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><a href=\"#\">A post title</a><span class=\"ds-k-post\">post</span><span class=\"ds-st\"><i class=\"ds-stroke ds-live\"></i><b class=\"ds-s-live\">live</b></span><time>2026-11-23</time></div><div class=\"ds-row\"><a href=\"#\">A system</a><span class=\"ds-k-system\">system</span><span class=\"ds-st\"><i class=\"ds-stroke ds-maint\"></i><b>maintained</b></span><time>2026-10-25</time></div><div class=\"ds-row\"><a href=\"#\">A paper</a><span class=\"ds-k-paper\">paper</span><span class=\"ds-st\"><i class=\"ds-stroke ds-arch\"></i><b class=\"ds-s-arch\">archived</b></span><time>2026-09-29</time></div></div>",
+      "css": ".ds-row { display:grid; grid-template-columns:1fr 5rem auto auto; gap:16px; align-items:baseline; padding:12px 0; border-top:1px solid var(--line,#15241b); font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; color:var(--dim,#6f8f7c); } .ds-row a { font-family:var(--font-sans,'Schibsted Grotesk'), ui-sans-serif, sans-serif; font-size:1rem; color:var(--text,#d8e8de); text-decoration:none; text-underline-offset:4px; text-decoration-color:var(--lit,#4dff8f); } .ds-row a:hover { text-decoration-line:underline; } .ds-row a:focus-visible { outline:1px solid var(--lit,#4dff8f); outline-offset:3px; } .ds-k-system { color:var(--copper,#d07532); } .ds-k-paper { color:var(--verd,#5cc3a6); } .ds-k-post { color:var(--dim,#6f8f7c); } .ds-st { display:flex; gap:8px; align-items:center; } .ds-st b { font-weight:400; color:var(--text,#d8e8de); } .ds-st b.ds-s-live { color:var(--lit,#4dff8f); } .ds-st b.ds-s-arch { color:var(--dim,#6f8f7c); } .ds-stroke { display:block; width:24px; border-top:1px solid; } .ds-live { border-color:var(--lit,#4dff8f); } .ds-maint { border-style:dashed; border-color:var(--line-strong,#1f5c3a); } .ds-arch { border-style:dotted; border-color:var(--line-strong,#1f5c3a); } .ds-row time { font-variant-numeric:tabular-nums; }"
     },
     {
       "name": "Mono Tag",
@@ -319,37 +416,48 @@
       "css": ".ds-tags { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:0; } .ds-tags li { border:1px solid var(--line,#15241b); padding:2px 6px; font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.75rem; color:var(--dim,#6f8f7c); border-radius:0; }"
     },
     {
-      "name": "Contact Panel",
+      "name": "Readout Panel",
       "kind": "card",
       "refersTo": "panel",
-      "description": "Tonal panel with an afterglow border; the only boxed section on home.",
-      "html": "<section class=\"ds-panel\"><h2>Building something distributed, or making AI hold up in production?</h2><p><span class=\"ds-lit\">$ contact</span> <span class=\"ds-dim\">victor.bona@hotmail.com</span></p></section>",
-      "css": ".ds-panel { background:var(--panel,#08110c); border:1px solid var(--line-strong,#1f5c3a); padding:40px; border-radius:0; } .ds-panel h2 { max-width:24ch; margin:0; font-size:1.875rem; font-weight:600; letter-spacing:-0.02em; color:var(--text,#d8e8de); } .ds-panel p { margin:24px 0 0; font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; } .ds-lit { color:var(--lit,#4dff8f); font-weight:600; } .ds-dim { color:var(--dim,#6f8f7c); }"
+      "description": "Tonal panel with a hairline border: the profile's key and value readout, a dashed rule where counts begin.",
+      "html": "<dl class=\"ds-readout\"><dt>node</dt><dd>victor-bona</dd><dt>tesar</dt><dd>CTO &amp; Co-founder</dd><dt class=\"ds-rule\">systems</dt><dd class=\"ds-rule\">21</dd><dt>papers</dt><dd>7</dd></dl>",
+      "css": ".ds-readout { display:grid; grid-template-columns:auto 1fr; column-gap:40px; max-width:36rem; margin:0; background:var(--panel,#08110c); border:1px solid var(--line,#15241b); padding:16px 24px; border-radius:0; font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; line-height:1.75rem; } .ds-readout dt { color:var(--dim,#6f8f7c); } .ds-readout dd { margin:0; color:var(--text,#d8e8de); font-variant-numeric:tabular-nums; } .ds-readout .ds-rule { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line,#15241b); }"
     },
     {
       "name": "Terminal Command Line",
       "kind": "input",
       "refersTo": "terminal",
       "description": "The terminal's input: glowing prompt and lit caret replace the focus outline.",
-      "html": "<div class=\"ds-term\"><div class=\"ds-term-bar\"><span>terminal</span><span>esc</span></div><label class=\"ds-term-line\"><span class=\"ds-prompt\" aria-hidden=\"true\">$</span><input placeholder=\"help\" aria-label=\"Command\"></label></div>",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-bar\"><span>victor-bona · terminal</span><span>esc</span></div><label class=\"ds-term-line\"><span class=\"ds-prompt\" aria-hidden=\"true\">$</span><input placeholder=\"help\" aria-label=\"Command\"></label></div>",
       "css": ".ds-term { background:var(--panel,#08110c); border:1px solid var(--line-strong,#1f5c3a); box-shadow:0 24px 64px -12px rgb(0 0 0 / 0.8); font-family: var(--font-mono, 'Martian Mono'), ui-monospace, monospace; font-size:0.875rem; color:var(--text,#d8e8de); max-width:42rem; } .ds-term-bar { display:flex; justify-content:space-between; border-bottom:1px solid var(--line,#15241b); padding:8px 16px; font-size:0.75rem; color:var(--dim,#6f8f7c); } .ds-term-line { display:flex; gap:8px; align-items:center; padding:4px 16px 16px; } .ds-prompt { color:var(--lit,#4dff8f); font-weight:700; text-shadow:0 0 10px rgb(77 255 143 / 0.6); } .ds-term-line input { flex:1; min-height:32px; background:transparent; border:0; outline:none; color:var(--text,#d8e8de); caret-color:var(--lit,#4dff8f); font:inherit; } .ds-term-line input::placeholder { color:var(--dim,#6f8f7c); }"
     }
   ],
   "narrative": {
-    "northStar": "The Control Plane, Phosphor Edition",
-    "overview": "**Creative North Star: \"The Control Plane, Phosphor Edition\"**\n\nThe site is an operator's console for one engineer. Victor is the leader node at the centre; systems, papers, writing and compendium run as tracks around him, each with a real count. The ground is green-black glass, panels are square and ruled with hairlines, and the only light on screen comes from things that are live. Nothing decorates except data: graduations, counts, statuses, dates and page addresses are the ornament.\n\nTwo speeds share one world. Decision surfaces (home, profile) read in seconds through a display one-liner, the ring instrument, and a lit `contact` command. Reading surfaces (posts, papers, compendium notes) drop to a calm sans column at a 68ch measure, with mono kept to metadata. Dark is the only theme.",
+    "northStar": "The Glyph Twin",
+    "overview": "**Creative North Star: \"The Glyph Twin\"**\n\nThe site is a digital twin of one synthetic infrastructure site, drawn on a character grid: rolling terrain, a benched pit, a pipeline, a powerline, field marks and a satellite pass. Glyph density is light, so the picture is shaded with nothing but the ramp `.,:;-=+*#%@`. Each layer of the scene is one track of the body of work and carries its real count: the built assets are the systems, the satellite is the papers, the field marks are the posts, the terrain itself is the compendium. The home hero draws the site live; every inner page looks at the same site as a still, from its own place, with its own layer lit.\n\nAround the scene the page stays an operator's readout. The ground is green-black glass, panels are square and ruled with hairlines, section headings are shell commands, and the only ornament is data: counts, statuses, dates and page addresses. Two speeds share the world. Decision surfaces (home, profile) read in seconds through a two-sentence headline, the scene with its legend, and a lit `contact` command. Reading surfaces (posts, papers, compendium notes) drop to a calm sans column at a 68ch measure, with mono kept to metadata. Dark is the only theme.",
     "keyCharacteristics": [
-      "Green-tinted near-black ground; phosphor green reserved for lit, live things.",
+      "One scene, many views: live on the home hero, cropped stills on archives, profile and 404, a slug-seeded terrain on each post and paper.",
+      "Green-tinted near-black ground; phosphor in three steps carries the terrain, and the brightest step still means live.",
+      "Two channel colours: copper marks software, verdigris marks research.",
       "Square corners and 1px hairline rules everywhere; depth comes from tone, not shadow.",
-      "Status is drawn by stroke: solid for live, dashed for maintained, dotted (gapped) for archived.",
-      "Mono for machine data and commands, a clean grotesk for prose and headings.",
-      "Teletext page addresses (P100 to P600) and a terminal (Cmd/Ctrl K) as navigation.",
-      "Glow belongs only to the home hero and the terminal prompt."
+      "Status is drawn by stroke: solid for live, dashed for maintained, dotted for archived.",
+      "Mono for machine data and commands, a clean grotesk for prose and headings, the platform mono for the scenes.",
+      "Teletext page addresses (P100 to P600) and a terminal (Cmd/Ctrl K, or `:`) as navigation."
     ],
     "rules": [
       {
         "name": "The Lit Means Live Rule",
-        "body": "Phosphor marks only something live, current, actionable or focused. If it is not on, it is Glass Text or Dim Readout.",
+        "body": "Outside a glyph scene, Phosphor marks only something live, current, actionable or focused. If it is not on, it is Glass Text or Dim Readout. Inside a scene the three phosphor steps are luminance, and the brightest one doubles as the cell the satellite is observing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Channels Rule",
+        "body": "Copper marks software and Verdigris marks research, on this site and on the Daedalus site alike. They classify a kind of work. Neither is a company identity colour: the ventures table names Tesar and Daedalus in Glass Text and gives them no colour of their own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Channels Classify Rule",
+        "body": "A channel colour appears only where a thing is being sorted into software or research: a scene layer, its legend swatch, a KIND cell. It is never a link colour, a hover colour, a heading colour or an accent. Writing has no channel and stays neutral.",
         "section": "colors"
       },
       {
@@ -364,26 +472,42 @@
       },
       {
         "name": "The Lit Is Heavier Rule",
-        "body": "Activation is shown by weight as well as color: the current nav code goes bold, the active ring label goes to 760.",
+        "body": "Activation is shown by weight as well as colour: the current nav code and the focused legend cell go bold, the command prompt sits at 760.",
         "section": "typography"
       },
       {
+        "name": "The Platform Grid Rule",
+        "body": "Glyph scenes are set in the platform monospace, never in Martian Mono, and in pure ASCII. The grid depends on every cell having the same advance; a webfont that loads late or a character outside ASCII breaks the picture.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scene Is A Block Rule",
+        "body": "A glyph scene always has its own row or column. It never sits behind body text, under a heading, or as a page background.",
+        "section": "layout"
+      },
+      {
         "name": "The Glow Is Rationed Rule",
-        "body": "Bloom and glow exist only in the home hero instrument, the hero contact command and the terminal prompt. Never behind body text, never on reading surfaces.",
+        "body": "Glow exists only on the hero contact command and the terminal prompt. Never on a glyph scene, never behind body text, never on reading surfaces.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do reserve Phosphor for live, current, actionable or focused things.",
+      "Do reserve Phosphor, outside a scene, for live, current, actionable or focused things.",
+      "Do use Copper for software and Verdigris for research wherever a thing is sorted by kind, and nowhere else.",
+      "Do draw new scene content with the same renderer, the same ramp `.,:;-=+*#%@` and the same four layers, and give each layer its real count.",
+      "Do keep every scene hidden from assistive technology, with the same facts present as text beside it.",
       "Do draw status with the stroke grammar: solid live, dashed maintained, dotted archived.",
       "Do write section headings and secondary actions as shell commands with a lit `$`.",
       "Do keep corners at 0px and borders at 1px.",
       "Do put dates, counts and identifiers in Martian Mono with tabular numerals.",
-      "Do use Instrument Stroke (not Afterglow) for any stroke that must be read as data.",
       "Do gate every animation behind prefers-reduced-motion: no-preference."
     ],
     "donts": [
-      "Don't add glow or bloom outside the home hero and the terminal prompt.",
+      "Don't animate a glyph scene anywhere but the home hero; inner pages get stills.",
+      "Don't place a scene behind body text or use it as a page background.",
+      "Don't set a scene in Martian Mono or use characters outside ASCII in one.",
+      "Don't give Tesar or Daedalus a colour, and don't use Copper or Verdigris as an accent.",
+      "Don't add glow outside the hero contact command and the terminal prompt.",
       "Don't use Signal Amber for anything but warnings, faults and pending placeholders.",
       "Don't add a light theme.",
       "Don't separate content with cards or drop shadows; use rules and tonal panels.",

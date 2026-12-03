@@ -13,15 +13,16 @@ test("isPending", () => {
 test("one-liner is verbatim", () => {
   assert.equal(
     profile.oneLiner,
-    "Senior Software Engineer, Distributed systems specialist and AI enthusiast"
+    "CTO & Co-founder at Tesar, CEO & Founder of Daedalus"
   );
 });
 
-test("personJsonLd has no nulls and senior identity", () => {
+test("personJsonLd has no nulls and names both ventures", () => {
   const ld = personJsonLd({ ...profile, headshot: null }, "https://example.com");
   const json = JSON.stringify(ld);
   assert.ok(!json.includes("null"));
-  assert.ok(json.includes('"jobTitle":"Senior Software Engineer"'));
+  assert.ok(json.includes('"jobTitle":"CTO & Co-founder, Tesar; CEO & Founder, Daedalus"'));
+  assert.deepEqual(ld.worksFor.map((o) => o.url), ["https://tesar.ai", "https://daedalusorg.com"]);
   assert.ok(json.includes("mailto:victor.bona@hotmail.com"));
   assert.equal(ld["@id"], "https://example.com/#victor-bona");
   assert.ok(!("image" in ld));

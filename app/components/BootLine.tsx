@@ -7,7 +7,7 @@ const TYPE_MS = 1100; // whole line typed within the 1.2s budget
 const HOLD_MS = 1800;
 
 export function BootLine({ systems, papers }: { systems: number; papers: number }) {
-  const text = `boot: victor-bona control-plane · ${systems} systems · ${papers} papers · ready`;
+  const text = `boot: victor-bona site · ${systems} systems · ${papers} papers · ready`;
   const [shown, setShown] = useState(-1); // -1 = not a first visit, or not mounted yet
   const [leaving, setLeaving] = useState(false);
 

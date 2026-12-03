@@ -1,3 +1,4 @@
+import { GlyphPlate } from "app/components/Glyph";
 import { notFound } from "next/navigation";
 import { getBlogPosts, getReadingTime } from "app/blog/utils";
 import { baseUrl } from "app/sitemap";
@@ -116,6 +117,7 @@ export default async function Blog(props: { params: Promise<{ slug: string }> })
       <div className="mx-auto max-w-[var(--measure)] text-[clamp(1.0625rem,1rem+0.25vw,1.125rem)]">
         <article className="relative">
           <header className="border-b border-[var(--line)] pb-8">
+            <GlyphPlate scene="cover" seed={post.slug} className="mb-8" />
             <h1 className="text-[clamp(2rem,1.4rem+2.4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-balance text-[var(--text)]">
               {post.metadata.title}
             </h1>

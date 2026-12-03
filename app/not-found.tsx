@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import type { Metadata } from 'next'
 import { httpRequestsCounter } from './lib/metrics'
 import { ContactCommand } from './components/ContactCommand'
+import { GlyphPlate } from './components/Glyph'
 
 export const metadata: Metadata = {
   title: '404',
@@ -42,6 +43,8 @@ export default async function NotFound() {
       <h1 className="[overflow-wrap:anywhere] text-base font-normal leading-relaxed text-[var(--text)] sm:text-lg">
         <span className="text-[var(--warn)]">panic:</span> route not found: {path}
       </h1>
+      <p className="mt-2 text-sm text-[var(--dim)]">off the edge of the survey. the site is back that way.</p>
+      <GlyphPlate scene="lost" className="mt-8" />
       <ol className="mt-8 space-y-3 border-l border-[var(--line)] pl-5 text-sm">
         <li>
           <a href="/" className={command}>

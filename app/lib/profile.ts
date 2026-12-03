@@ -2,10 +2,14 @@
 export type TimelineEntry = { org: string; role: string; start: string; end: string | null; summary: string };
 export type Talk = { title: string; venue: string; date: string; url?: string };
 export type ScaleFact = { label: string; value: string };
+export type Venture = { org: string; role: string; what: string; url: string };
 
 type Profile = {
   name: "Victor Bona";
   oneLiner: string;
+  headline: string;
+  intro: string;
+  ventures: Venture[];
   email: "victor.bona@hotmail.com";
   links: { linkedin: string; x: "https://x.com/BonaVictor"; github: string };
   headshot: string | null;
@@ -21,7 +25,14 @@ type Profile = {
 
 export const profile: Profile = {
   name: "Victor Bona",
-  oneLiner: "Senior Software Engineer, Distributed systems specialist and AI enthusiast",
+  // Roles stated by Victor.
+  oneLiner: "CTO & Co-founder at Tesar, CEO & Founder of Daedalus",
+  headline: "CTO at Tesar. Founder of Daedalus.",
+  intro: "Distributed systems engineer. Physical AI for critical infrastructure, and a research lab that ships its own software.",
+  ventures: [
+    { org: "Tesar", role: "CTO & Co-founder", what: "Physical AI for critical infrastructure", url: "https://tesar.ai" },
+    { org: "Daedalus", role: "CEO & Founder", what: "Research & Labs and Software", url: "https://daedalusorg.com" },
+  ],
   email: "victor.bona@hotmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/victorbona/",
@@ -67,7 +78,7 @@ export function personJsonLd(p: Profile, baseUrl: string) {
     name: p.name,
     url: baseUrl,
     email: `mailto:${p.email}`,
-    jobTitle: "Senior Software Engineer",
+    jobTitle: p.ventures.map((v) => `${v.role}, ${v.org}`).join("; "),
     description: p.oneLiner,
     sameAs: [p.links.linkedin, p.links.x, p.links.github],
     knowsAbout: [
@@ -81,7 +92,7 @@ export function personJsonLd(p: Profile, baseUrl: string) {
       "developer tools",
       "observability",
     ],
-    worksFor: { "@type": "Organization", name: p.worksFor },
+    worksFor: p.ventures.map((v) => ({ "@type": "Organization", name: v.org, url: v.url, description: v.what })),
     alumniOf: { "@type": "CollegeOrUniversity", name: p.alumniOf },
     homeLocation: { "@type": "Place", name: p.location },
     knowsLanguage: p.languages,

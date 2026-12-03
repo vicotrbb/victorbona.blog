@@ -1,3 +1,4 @@
+import { GlyphPlate } from "app/components/Glyph";
 import { SystemRow } from "app/components/SystemRow";
 import { projects } from "./projects";
 import { caseStudyHrefs } from "./case-studies";
@@ -61,7 +62,8 @@ export default async function ProjectsPage() {
           __html: JSON.stringify(jsonLd),
         }}
       />
-      <header className="border-b border-[var(--line)] pb-8">
+      <header className="flex flex-col gap-8 border-b border-[var(--line)] pb-8 md:flex-row md:items-start md:justify-between md:gap-12">
+        <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h1 className="flex items-baseline gap-4 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.03em] text-[var(--text)]">
             <span className="font-mono text-sm font-normal tracking-normal text-[var(--dim)]">P400</span>
@@ -76,6 +78,8 @@ export default async function ProjectsPage() {
           infrastructure, developer products, and experiments with enough
           shape to judge.
         </p>
+        </div>
+        <GlyphPlate scene="systems" className="mx-auto shrink-0 md:mx-0" />
       </header>
       <h2 className="mb-2 mt-10 cmd">
         <span aria-hidden="true">$ </span>get systems -o wide

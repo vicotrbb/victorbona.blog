@@ -12,6 +12,8 @@ import {
 } from "app/lib/seo";
 import { ContactCommand } from "app/components/ContactCommand";
 import { articles } from "app/articles/articles";
+import { Ventures } from "app/components/Ventures";
+import { GlyphPlate } from "app/components/Glyph";
 
 const description = `${profile.name}: ${profile.oneLiner}.`;
 
@@ -65,10 +67,10 @@ export default function AboutPage() {
   ];
   const pending = <span className="text-[var(--warn)]">[pending]</span>;
   const rule = "mt-2 border-t border-dashed border-[var(--line)] pt-2";
-  // Identity rows, then real output counts (index 3 starts the counts, under a rule).
+  // Identity rows, then real output counts (the counts start under a rule).
   const readout = [
     { key: "node", value: "victor-bona" },
-    { key: "role", value: `${profile.timeline[0].role} @ ${profile.worksFor}` },
+    ...profile.ventures.map((v) => ({ key: v.org.toLowerCase(), value: v.role })),
     { key: "uptime", value: profile.yearsExperience !== null ? `${profile.yearsExperience} yrs` : pending },
     ...output.map((fact) => ({
       key: fact.label,
@@ -136,17 +138,25 @@ export default function AboutPage() {
         </div>
       </header>
 
+      <section aria-labelledby="ventures">
+        <SectionCommand id="ventures">get ventures</SectionCommand>
+        <Ventures />
+      </section>
+
       <section aria-labelledby="scale">
         <SectionCommand id="scale">describe node/victor-bona --scale</SectionCommand>
         {/* One status readout in terminal grammar (key, value), not hero numbers. */}
-        <dl className="grid max-w-xl grid-cols-[auto_1fr] gap-x-10 border border-[var(--line)] bg-[var(--panel)] px-5 py-4 font-mono text-sm leading-7 sm:px-6">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <dl className="grid w-full max-w-xl grid-cols-[auto_1fr] gap-x-10 border border-[var(--line)] bg-[var(--panel)] px-5 py-4 font-mono text-sm leading-7 sm:px-6">
           {readout.map((row, i) => (
             <div key={row.key} className="contents">
-              <dt className={`text-[var(--dim)] ${i === 3 ? rule : ""}`}>{row.key}</dt>
-              <dd className={`tabular-nums text-[var(--text)] ${i === 3 ? rule : ""}`}>{row.value}</dd>
+              <dt className={`text-[var(--dim)] ${i === 2 + profile.ventures.length ? rule : ""}`}>{row.key}</dt>
+              <dd className={`tabular-nums text-[var(--text)] ${i === 2 + profile.ventures.length ? rule : ""}`}>{row.value}</dd>
             </div>
           ))}
         </dl>
+        <GlyphPlate scene="station" marks={counts.writing} className="mx-auto shrink-0 lg:mx-0" />
+        </div>
       </section>
 
       <section aria-labelledby="timeline">

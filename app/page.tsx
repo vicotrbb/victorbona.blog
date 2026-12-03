@@ -1,20 +1,18 @@
 import { getBlogPosts } from "app/blog/utils";
-import { getCompendiumNotes } from "app/compendium/utils";
 import { articles } from "./articles/articles";
 import { projects } from "./projects/projects";
 import { caseStudyHrefs } from "./projects/case-studies";
 import { getSiteCounts } from "./lib/counts";
 import { profile } from "./lib/profile";
-import { layoutRings } from "./lib/rings";
 import { toStroke } from "./lib/status";
 import { ContactCommand } from "./components/ContactCommand";
-import { ControlPlane } from "./components/ControlPlane";
+import { GlyphTwin, type Track } from "./components/GlyphTwin";
+import { Ventures } from "./components/Ventures";
+import { renderScene, TWIN, TWIN_SMALL } from "./lib/glyph";
 import { StatusTable, type StatusRow } from "./components/StatusTable";
 import { GitHubFeed } from "./components/GitHubFeed";
 import { getGitHubSnapshot } from "./lib/github";
 
-const RING_SIZE = 640;
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const newestFirst = (a: string, b: string) => b.localeCompare(a);
 
 export default async function Page() {
@@ -25,43 +23,12 @@ export default async function Page() {
   const posts = [...getBlogPosts()].sort((a, b) => newestFirst(a.metadata.publishedAt, b.metadata.publishedAt));
   const papers = [...articles].sort((a, b) => newestFirst(a.publishedAt, b.publishedAt));
 
-  const rings = layoutRings(
-    [
-      {
-        id: "systems",
-        label: "Systems",
-        href: "/projects",
-        count: counts.systems,
-        items: projects.map((p) => ({ id: slugify(p.name), title: p.name, href: systemHref(p.name), status: toStroke(p.status) })),
-      },
-      {
-        id: "papers",
-        label: "Papers",
-        href: "/articles",
-        count: counts.papers,
-        items: papers.map((a) => ({ id: a.slug, title: a.title, href: `/articles/${a.slug}`, status: toStroke(a.status) })),
-      },
-      {
-        id: "writing",
-        label: "Writing",
-        href: "/blog",
-        count: counts.writing,
-        items: posts.map((p) => ({ id: p.slug, title: p.metadata.title, href: `/blog/${p.slug}`, status: "live" as const })),
-      },
-      {
-        id: "compendium",
-        label: "Compendium",
-        href: "/compendium",
-        count: counts.compendium,
-        items: getCompendiumNotes().map((n) => ({
-          id: `${n.collection}/${n.slug}`,
-          title: n.title,
-          href: `/compendium/${n.collection}/${n.slug}`,
-        })),
-      },
-    ],
-    RING_SIZE,
-  );
+  const tracks: Track[] = [
+    { id: "systems", label: "systems", href: "/projects", count: counts.systems },
+    { id: "papers", label: "papers", href: "/articles", count: counts.papers },
+    { id: "writing", label: "writing", href: "/blog", count: counts.writing },
+    { id: "compendium", label: "compendium", href: "/compendium", count: counts.compendium },
+  ];
 
   // Undated systems cannot be placed in time, so only dated ones compete for the table.
   const recent: StatusRow[] = [
@@ -79,11 +46,14 @@ export default async function Page() {
 
   return (
     <div className="space-y-24">
-      <section className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-6">
-          <h1 className="max-w-[14ch] text-[clamp(2.4rem,4.4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance text-[var(--text)]">
-            {profile.oneLiner}
+      <section className="grid items-center gap-12 md:grid-cols-2 md:gap-10">
+        <div>
+          <h1 className="text-[clamp(1.9rem,3.9vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--text)]">
+            {profile.headline.split(/(?<=\.) /).map((line) => (
+              <span key={line} className="block whitespace-nowrap">{line}</span>
+            ))}
           </h1>
+          <p className="mt-6 max-w-[40ch] text-lg leading-snug text-[var(--dim)]">{profile.intro}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <ContactCommand variant="hero" />
             <a
@@ -100,9 +70,19 @@ export default async function Page() {
             </a>
           </div>
         </div>
-        <div className="md:col-span-6">
-          <ControlPlane rings={rings} size={RING_SIZE} />
+        <div className="min-w-0">
+          <GlyphTwin
+            tracks={tracks}
+            initial={{ wide: renderScene({ ...TWIN, marks: counts.writing }), small: renderScene({ ...TWIN, ...TWIN_SMALL, marks: counts.writing }) }}
+          />
         </div>
+      </section>
+
+      <section aria-labelledby="ventures">
+        <h2 id="ventures" className="mb-4 cmd">
+          <span aria-hidden="true">$ </span>get ventures
+        </h2>
+        <Ventures />
       </section>
 
       <section aria-labelledby="recent-work">

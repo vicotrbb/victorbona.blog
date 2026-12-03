@@ -52,7 +52,8 @@ export const metadata: Metadata = {
     `${profile.oneLiner}. Writing about production software, distributed systems, infrastructure, security, and AI systems.`,
   keywords: [
     "distributed systems",
-    "senior software engineer",
+    "physical AI",
+    "CTO",
     "AI systems",
     "site reliability",
     "engineering",

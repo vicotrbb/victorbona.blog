@@ -13,6 +13,11 @@
   --lit: #4dff8f;
   --warn: #e8c45c;
   --err: #f08585;
+  /* channels: copper marks software, verdigris marks research (shared with the Daedalus site) */
+  --copper: #d07532;
+  --verd: #5cc3a6;
+  --ember: #f2b27e; /* copper carrying a signal */
+  --ground: #3fb56d; /* mid phosphor, the glyph terrain's body tone */
 
   --max-shell: 80rem;
   --measure: 68ch;
@@ -446,3 +451,32 @@ table {
   overflow-y: hidden;
   padding-block: 0.25rem;
 }
+
+/* Glyph twin: scenes are character grids, so they use the platform mono (pure ASCII,
+   a known 0.6em advance) and never wrap. Tone is the only colour a cell carries. */
+.glyph {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.05;
+  white-space: pre;
+  color: var(--rule);
+  user-select: none;
+}
+.g-d { color: var(--line-strong); }
+.g-p { color: var(--rule); }
+.g-m { color: var(--ground); }
+.g-l { color: var(--lit); }
+.g-c { color: var(--copper); }
+.g-e { color: var(--ember); }
+.g-v { color: var(--verd); }
+.g-t { color: var(--text); }
+/* Lit is heavier, and in a scene the live cells carry a little bloom. */
+.g-l, .g-c, .g-e, .g-v, .g-t { font-weight: 700; }
+.g-l { text-shadow: 0 0 8px rgb(77 255 143 / 0.55); }
+.g-e { text-shadow: 0 0 8px rgb(242 178 126 / 0.6); }
+
+
+/* The hero scene is shown whole: the cell size follows the column. */
+.glyph-fit { display: flex; justify-content: center; container-type: inline-size; overflow: hidden; }
+.glyph-fit > .glyph { font-size: calc(100cqw / (var(--cols) * 0.6021)); }

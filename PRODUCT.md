@@ -8,22 +8,22 @@ web
 
 ## Users
 
-- **Recruiters and executives** evaluating Victor for senior roles or engagements. They skim, decide in seconds whether he is senior, and want a clear way to reach him.
+- **Customers, investors, partners and research peers** sizing up the person who leads technology at Tesar and runs Daedalus. They skim, decide in seconds whether he is credible, and want a clear way to reach him.
 - **Developers and engineers** who arrive from search, social, or a citation to read a post, paper, or compendium note, and stay if the reading is good.
 
 Victor wants all three groups to leave with a sense of his experience and authority.
 
 ## Product Purpose
 
-The site is Victor Bona's personal site, blog, and body of work. It exists to prove seniority through real output and to convert an impressed visitor into contact. Success means a recruiter or executive understands his level within seconds and contacts him, and a developer reads deeply and comes back.
+The site is Victor Bona's personal site, blog, and body of work. It exists to prove seniority through real output and to convert an impressed visitor into contact. Success means a customer, investor or peer understands who he is and what he leads within seconds and contacts him, and a developer reads deeply and comes back.
 
 ## Positioning
 
-Victor Bona is a Senior Software Engineer, distributed systems specialist, and AI enthusiast. What a generic portfolio cannot copy is the depth of the published record:
+Victor Bona is CTO & Co-founder at Tesar (physical AI for critical infrastructure, tesar.ai) and CEO & Founder of Daedalus (Research & Labs and Software). He is a distributed systems engineer. What a generic founder page cannot copy is the depth of the published record:
 
 - preprints with DOIs on reliability, trace sampling, and graph search;
 - whitepapers for systems he built;
-- 150 compendium notes;
+- 170 compendium notes;
 - shipped systems such as Guara Cloud, Purple Wolf, and Nidus.
 
 ## Operating Context
@@ -39,7 +39,7 @@ Observability (Prometheus page-view metrics via middleware headers) and third-pa
 
 ## Capabilities and Constraints
 
-- **Keep all content and routes:** writing (39 posts), papers (7), systems (15 projects), and compendium (8 collections, 150 notes), along with their URLs. The supporting outputs (RSS, sitemap, robots, llms.txt, and the dynamic OG images) stay too.
+- **Keep all content and routes:** writing (45 posts), papers (7), systems (21 projects), and compendium (9 collections, 170 notes), along with their URLs. The supporting outputs (RSS, sitemap, robots, llms.txt, and the dynamic OG images) stay too.
 - **Add a profile/about surface:** career timeline, headshot, scale numbers, and talks/OSS/links.
 - **Contact** is the primary conversion. The confirmed public address is victor.bona@hotmail.com; LinkedIn and X are secondary. Replace the old victor@victorbona.dev wherever it appears.
 - **SEO is a goal:**
@@ -53,15 +53,15 @@ Observability (Prometheus page-view metrics via middleware headers) and third-pa
 ## Brand Commitments
 
 - **Name:** Victor Bona. Existing logo and monogram assets are in `public/logos/`.
-- **One-liner (confirmed):** "Senior Software Engineer, Distributed systems specialist and AI enthusiast."
-- **Visual direction (user-pinned):** dark, with a green/black palette and a cyberpunk influence. getcrow.dev is a reference for restraint and craft, not something to copy. The user wants the result to feel personal, not borrowed.
+- **One-liner (confirmed 2026-12-02):** "CTO & Co-founder at Tesar, CEO & Founder of Daedalus". The home headline is the short form, "CTO at Tesar. Founder of Daedalus."
+- **Visual direction (user-pinned):** the Glyph Twin. The ANSI / terminal style stays; the site is one synthetic infrastructure site (terrain, pit, pipeline, powerline, satellite pass) drawn in characters, drawn live on every page. Copper marks software and verdigris marks research, shared with the Daedalus site. Dark, with a green/black palette. getcrow.dev is a reference for restraint and craft, not something to copy. The user wants the result to feel personal, not borrowed.
 - **The old `.impeccable.md` is superseded,** including its bans on neon and dark UI.
 
 ## Evidence on Hand
 
 - **Papers:** 7 in `public/papers/`. Three are Zenodo preprints with DOIs; four are independently published whitepapers.
-- **Writing and notes:** 39 MDX posts and 150 compendium notes.
-- **Systems:** 15 project entries, with images under `public/projects/`.
+- **Writing and notes:** 45 MDX posts and 170 compendium notes.
+- **Systems:** 21 project entries, with images under `public/projects/`.
 - **User-confirmed, not yet in the repo:** a headshot, a career timeline (companies, roles, years), real scale numbers (years of experience, system scale, and similar), and talks, OSS, and links. These must be supplied by Victor. Never fabricate them; leave placeholders that are clearly marked until he supplies them.
 
 ## Product Principles

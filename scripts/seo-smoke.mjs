@@ -146,8 +146,8 @@ assertIncludes("app/llms.txt/route.ts", "absoluteUrl");
 
 assertIncludes("app/rss/route.ts", "<guid isPermaLink=\"true\">");
 assertIncludes("app/rss/route.ts", "escapeXml");
-assertIncludes("app/components/ControlPlane.tsx", "<ol");
-assertIncludes("app/components/ControlPlane.tsx", "prefers-reduced-motion");
+assertIncludes("app/components/GlyphTwin.tsx", "<ol");
+assertIncludes("app/components/GlyphScene.tsx", "prefers-reduced-motion");
 
 assertIncludes("app/rss/route.ts", 'xmlns:atom="http://www.w3.org/2005/Atom"');
 assertIncludes("app/rss/route.ts", 'rel="self"');
