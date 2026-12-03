@@ -11,6 +11,9 @@ import {
   withDefaultTwitterImage,
 } from "app/lib/seo";
 
+// Unknown slugs 404 at the router instead of rendering and caching a page each.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getTags().map((tag) => ({
     tag: encodeURIComponent(tag),

@@ -3,7 +3,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
-import { highlight } from "sugar-high";
+import { highlightCode } from "app/components/mdx";
 import React, { Children, isValidElement, type ReactNode } from "react";
 import { getUniqueHeadingId, slugifyHeading } from "app/lib/slug";
 import { MermaidDiagram } from "./MermaidDiagram";
@@ -100,7 +100,7 @@ function Code({
     return <code className={className}>{children}</code>;
   }
 
-  const codeHTML = highlight(code);
+  const codeHTML = highlightCode(code);
 
   return (
     <code

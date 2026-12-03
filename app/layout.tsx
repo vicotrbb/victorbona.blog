@@ -6,12 +6,10 @@ import { Navbar } from "./components/nav";
 import { Terminal } from "./components/Terminal";
 import { BootLine } from "./components/BootLine";
 import { getSiteCounts } from "./lib/counts";
-import { Analytics } from "@vercel/analytics/react";
 import Footer from "./components/footer";
 import { baseUrl } from "./sitemap";
 import { profile } from "./lib/profile";
 import Script from "next/script";
-import { PageViewTracker } from "./components/page-view-tracker";
 import {
   getBlogJsonLd,
   getPersonJsonLd,
@@ -153,7 +151,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <PageViewTracker />
         <Navbar />
         <BootLine systems={counts.systems} papers={counts.papers} />
         <main
@@ -164,7 +161,6 @@ export default function RootLayout({
         </main>
         <Footer />
         <Terminal />
-        <Analytics />
       </body>
     </html>
   );

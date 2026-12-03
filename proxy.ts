@@ -4,6 +4,7 @@ import { isbot } from 'isbot'
 import { detectSource } from './app/lib/source-detection'
 import { extractUtmParams } from './app/lib/utm-parser'
 import { detectBrowserAndDevice } from './app/lib/device-detection'
+import { pageViewsCounter } from './app/lib/metrics'
 
 // Static asset extensions to exclude from tracking
 const STATIC_EXTENSIONS = [
@@ -78,59 +79,41 @@ function getContentType(path: string): string {
   return 'page' // homepage, about, contact, etc.
 }
 
-export function middleware(request: NextRequest) {
+// Views are counted here, not in the layout: reading request headers during render
+// would make every page render on demand instead of being prerendered at build.
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const method = request.method
 
-  // Skip excluded paths - no metrics headers needed
   if (shouldExclude(pathname)) {
     return NextResponse.next()
   }
 
-  // Record start time for duration calculation
-  const startTime = Date.now()
+  // Count document loads only. Client navigations and prefetches fetch RSC payloads.
+  // An unknown slug is re-routed to the catch-all and passes here twice: x-url marks the second pass.
+  if (!request.headers.has('rsc') && !request.headers.has('next-router-prefetch') && !request.headers.has('x-url')) {
+    const path = normalizePath(pathname)
+    const userAgent = request.headers.get('user-agent') || ''
+    const { browser, device } = detectBrowserAndDevice(userAgent)
+    const { utmSource, utmMedium } = extractUtmParams(request.nextUrl.searchParams)
 
-  // Get normalized path
-  const normalizedPath = normalizePath(pathname)
+    pageViewsCounter.inc({
+      path,
+      method: request.method,
+      is_bot: isbot(userAgent) ? 'true' : 'false',
+      content_type: getContentType(path),
+      source: detectSource(request.headers.get('referer')),
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      browser,
+      device,
+    })
+  }
 
-  // Derive content type
-  const contentType = getContentType(normalizedPath)
-
-  // Detect bot from User-Agent
-  const userAgent = request.headers.get('user-agent') || ''
-  const isBotRequest = isbot(userAgent)
-
-  // Extract browser and device from User-Agent
-  const { browser, device } = detectBrowserAndDevice(userAgent)
-
-  // Extract referrer source
-  const referer = request.headers.get('referer')
-  const source = detectSource(referer)
-
-  // Extract UTM parameters from URL
-  const { utmSource, utmMedium } = extractUtmParams(request.nextUrl.searchParams)
-
-  // Create response with request headers that contain metrics metadata
-  // These headers can be read by server-side code (layout.tsx or API routes)
-  // to record metrics using prom-client which requires Node.js runtime
+  // not-found.tsx reads the path from this header.
   const requestHeaders = new Headers(request.headers)
-  requestHeaders.set('x-metrics-path', normalizedPath)
-  requestHeaders.set('x-metrics-method', method)
-  requestHeaders.set('x-metrics-content-type', contentType)
-  requestHeaders.set('x-metrics-is-bot', isBotRequest ? 'true' : 'false')
-  requestHeaders.set('x-metrics-start-time', startTime.toString())
   requestHeaders.set('x-url', pathname)
-  requestHeaders.set('x-metrics-source', source)
-  requestHeaders.set('x-metrics-utm-source', utmSource)
-  requestHeaders.set('x-metrics-utm-medium', utmMedium)
-  requestHeaders.set('x-metrics-browser', browser)
-  requestHeaders.set('x-metrics-device', device)
 
-  return NextResponse.next({
-    request: {
-      headers: requestHeaders,
-    },
-  })
+  return NextResponse.next({ request: { headers: requestHeaders } })
 }
 
 export const config = {

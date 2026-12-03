@@ -169,7 +169,7 @@ for (const routeFile of [
 assertIncludes("app/blog/utils.ts", "updatedAt?: string");
 assertIncludes("app/lib/seo.ts", "post.metadata.updatedAt || post.metadata.publishedAt");
 assertNotIncludes("app/sitemap.ts", "new Date().toISOString()");
-assertIncludes("app/not-found.tsx", "httpRequestsCounter.inc(");
+assertIncludes("app/[...missing]/page.tsx", "httpRequestsCounter.inc(");
 assertIncludes("app/not-found.tsx", "route not found:");
 assertIncludes("app/not-found.tsx", "index: false");
 

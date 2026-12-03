@@ -1,16 +1,13 @@
 "use client";
 
-import { track } from "@vercel/analytics/react";
 import { useEffect, useRef, useState } from "react";
 
 export function ShareButton({
   url,
   title,
-  slug,
 }: {
   url: string;
   title: string;
-  slug: string;
 }) {
   const [copied, setCopied] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -53,7 +50,6 @@ export function ShareButton({
 
     if (shareUrl) {
       window.open(shareUrl, "_blank", "width=600,height=400");
-      track("Share", { slug, platform });
       setShowDropdown(false);
     }
   };
@@ -63,7 +59,6 @@ export function ShareButton({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-      track("Share", { slug, platform: "copy" });
     } catch (err) {
       console.error("Copy failed:", err);
     }
@@ -74,7 +69,6 @@ export function ShareButton({
     if (navigator.share) {
       try {
         await navigator.share({ title, url });
-        track("Share", { slug, platform: "native" });
       } catch (err) {
         console.error("Share failed:", err);
       }

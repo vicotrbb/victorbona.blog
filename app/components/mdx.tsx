@@ -69,12 +69,20 @@ function getTextContent(node: ReactNode): string {
   return "";
 }
 
+// sugar-high wraps every token, whitespace included, and repeats its colour inline.
+// Classes carry the colour (global.css) and whitespace stays bare: a third of the markup.
+export function highlightCode(code: string) {
+  return highlight(code)
+    .replace(/ style="[^"]*"/g, "")
+    .replace(/<span class="sh__token--(?:space|break)">([^<]*)<\/span>/g, "$1");
+}
+
 function Code({ children, className, ...props }) {
   if (className?.includes("language-mermaid")) {
     return <code className={className}>{children}</code>;
   }
 
-  let codeHTML = highlight(getTextContent(children));
+  let codeHTML = highlightCode(getTextContent(children));
   return (
     <code
       className={className}

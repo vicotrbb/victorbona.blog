@@ -42,15 +42,12 @@ function initializeMetrics(): Registry {
   return registry
 }
 
-// Singleton pattern for HMR resilience
-// In development, globalThis persists across HMR cycles
-// In production, module caching handles singleton naturally
+// Singletons live on globalThis: proxy.ts and the routes are separate bundles in one
+// process, and the proxy must count into the same registry that /metrics serves.
 export const metricsRegistry =
   global.metricsRegistry ?? initializeMetrics()
 
-if (process.env.NODE_ENV !== 'production') {
-  global.metricsRegistry = metricsRegistry
-}
+global.metricsRegistry = metricsRegistry
 
 // Page views counter
 const pageViewsLabelNames = [
@@ -77,9 +74,7 @@ function initializePageViewsCounter(): Counter {
 export const pageViewsCounter =
   global.pageViewsCounter ?? initializePageViewsCounter()
 
-if (process.env.NODE_ENV !== 'production') {
-  global.pageViewsCounter = pageViewsCounter
-}
+global.pageViewsCounter = pageViewsCounter
 
 // HTTP requests counter (for tracking status codes including 404s)
 const httpRequestsLabelNames = ['path', 'method', 'status_code', 'content_type'] as const
@@ -96,9 +91,7 @@ function initializeHttpRequestsCounter(): Counter {
 export const httpRequestsCounter =
   global.httpRequestsCounter ?? initializeHttpRequestsCounter()
 
-if (process.env.NODE_ENV !== 'production') {
-  global.httpRequestsCounter = httpRequestsCounter
-}
+global.httpRequestsCounter = httpRequestsCounter
 
 // Page duration histogram
 const pageDurationLabelNames = ['path', 'method', 'content_type'] as const
@@ -116,6 +109,4 @@ function initializePageDurationHistogram(): Histogram {
 export const pageDurationHistogram =
   global.pageDurationHistogram ?? initializePageDurationHistogram()
 
-if (process.env.NODE_ENV !== 'production') {
-  global.pageDurationHistogram = pageDurationHistogram
-}
+global.pageDurationHistogram = pageDurationHistogram

@@ -34,6 +34,16 @@
   --sh-entity: #6fd8c8;
 }
 
+.sh__token--class { color: var(--sh-class); }
+.sh__token--identifier { color: var(--sh-identifier); }
+.sh__token--sign { color: var(--sh-sign); }
+.sh__token--string { color: var(--sh-string); }
+.sh__token--keyword { color: var(--sh-keyword); }
+.sh__token--comment { color: var(--sh-comment); }
+.sh__token--jsxliterals { color: var(--sh-jsxliterals); }
+.sh__token--property { color: var(--sh-property); }
+.sh__token--entity { color: var(--sh-entity); }
+
 html {
   min-width: 320px;
   background: var(--bg);

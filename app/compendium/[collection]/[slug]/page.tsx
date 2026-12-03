@@ -33,6 +33,9 @@ function getNoteUrl(collection: string, slug: string) {
   return `${baseUrl}/compendium/${collection}/${slug}`;
 }
 
+// Unknown slugs 404 at the router instead of rendering and caching a page each.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return compendiumCollections.flatMap((collection) =>
     getCompendiumNotes(collection.id).map((note) => ({

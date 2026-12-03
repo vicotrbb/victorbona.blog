@@ -70,6 +70,9 @@ function withoutLeadingTitle(content: string, title: string) {
     : content;
 }
 
+// Unknown slugs 404 at the router instead of rendering and caching a page each.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return compendiumCollections.map((collection) => ({
     collection: collection.id,

@@ -26,6 +26,9 @@ type ArticlePageProps = {
 const monoLink =
   "text-[var(--text)] decoration-1 underline-offset-4 transition-colors duration-150 hover:underline";
 
+// Unknown slugs 404 at the router instead of rendering and caching a page each.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getArticles().map((article) => ({
     slug: article.slug,
